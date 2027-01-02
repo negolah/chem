@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="/organic/chapter.css?v=a011a8e7faaa">
 <!-- chem:language -->
 <link rel="stylesheet" href="/assets/language.css?v=fe02da831ca4">
-<script defer src="/assets/language.js?v=2a77da57a4bb"></script>
+<script defer src="/assets/language.js?v=2f6cbd857278"></script>
 <link rel="stylesheet" href="/assets/layout.css?v=e4677ffabf81">
 <script defer src="/assets/layout.js?v=33cd07bc5fee"></script>
 <!-- /chem:language -->
@@ -29,7 +29,7 @@
 <script defer src="/physical/quantum/lesson.js?v=0651d31ce87a"></script>
 <link rel="stylesheet" href="/physical/quantum/lesson.css?v=efe904f8a44b">
 <link rel="stylesheet" href="/assets/formula-keys.css?v=3f62fe16cb15">
-<script defer src="/physical/quantum/formula-data.js?v=37aee8d03396"></script>
+<script defer src="/physical/quantum/formula-data.js?v=24937bd78d28"></script>
 <script defer src="/assets/formula-keys.js?v=7a1ef863c9e9"></script>
 </head>
 <body>
@@ -43,7 +43,8 @@
 <p>次は、粒子を閉じ込める仕組みを変える。二原子分子では両端に壁があるわけではない。結合を伸ばしても縮めても、元の長さに戻ろうとする力が働く。</p>
 
 <p>二原子分子の結合長が平衡値から x だけずれると、復元力は小さな変位で F = −kx と近似できる。k は力の定数で、ポテンシャルは U = kx²/2 となる。</p>
-<p>力はポテンシャルの傾きに負号をつけたものだ。平衡位置をエネルギーの基準にして積分すると、放物線が得られる。</p>
+<p>量子力学の式には力ではなくポテンシャル U が入る。変位が正なら力は負で、U は右上がりになる。そこで、力と傾きの関係を使い、平衡位置からのエネルギーの増加を求める。</p>
+<div class="eq" data-no-i18n>F=-\frac{dU}{dx}=-kx\ \Rightarrow\ \frac{dU}{dx}=kx,\quad U(0)=0</div>
 <div class="eq" data-no-i18n>U(x)=-\int_0^x F(s)\,ds=\int_0^x ks\,ds=\frac12kx^2</div>
 <p>ここでの k は結合の硬さを表し、単位は N/m。箱で使った角波数とは単位が違う。</p>
 <p>分子全体が移動しても、結合が伸び縮みするとは限らない。二つの原子の運動から、分子全体の移動と結合の振動を分けよう。</p>
@@ -51,19 +52,25 @@
 <div class="result" data-formula="extension" data-symbols="shift positions equilibrium force spring accel"><strong>結合の伸びと復元力</strong>
 <div class="eq" data-no-i18n>x=(x_2-x_1)-r_e,\qquad\ddot x=\ddot x_2-\ddot x_1</div><div class="eq" data-no-i18n>F=-kx</div>
 </div>
+<p>結合を伸ばすと左の原子は右へ、右の原子は左へ引かれる。右向きを正にとり、それぞれに運動方程式を立てる。</p>
 <div class="eq" data-no-i18n>m_1\ddot x_1=kx,\quad m_2\ddot x_2=-kx</div>
 <p>二つの式を足すと内力が打ち消し合う。質量で重みをつけた平均位置を質量中心 X とすると、外力がないのでその速度は変わらない。</p>
-<div class="eq" data-no-i18n>\begin{aligned}X&amp;=\frac{m_1x_1+m_2x_2}{m_1+m_2}\\(m_1+m_2)\ddot X&amp;=kx-kx=0\end{aligned}</div>
+<div class="eq" data-no-i18n>\begin{aligned}X&amp;=\frac{m_1x_1+m_2x_2}{m_1+m_2}\\(m_1+m_2)\ddot X&amp;=m_1\ddot x_1+m_2\ddot x_2\\&amp;=kx-kx=0\end{aligned}</div>
 <p>結合の振動を取り出すには、今度は各式をそれぞれの質量で割り、加速度の差をとる。</p>
+<div class="eq" data-no-i18n>\ddot x_1=\frac{kx}{m_1},\quad\ddot x_2=-\frac{kx}{m_2},\quad\ddot x=\ddot x_2-\ddot x_1</div>
 <div class="eq" data-no-i18n>\ddot x=-\frac{kx}{m_2}-\frac{kx}{m_1}=-kx\left(\frac1{m_1}+\frac1{m_2}\right)</div>
-<p>この逆数の和を 1/μ とおくと、質量 μ の粒子一つの式になる。角振動数 ω で振動する cos ωt は 2 回微分すると −ω² 倍になるので、係数を比べればよい。</p>
-<div class="eq" data-no-i18n>\frac1\mu=\frac{m_1+m_2}{m_1m_2},\quad\mu\ddot x=-kx</div>
-<div class="eq" data-no-i18n>\ddot x=-\omega^2 x\quad\Rightarrow\quad\omega^2=\frac k\mu</div>
+<p>括弧の中を 1/μ と書く。こうすると結合の伸縮を、質量 μ の粒子一つの運動として扱える。この μ が換算質量である。</p>
+<div class="eq" data-no-i18n>\frac1\mu=\frac1{m_1}+\frac1{m_2}=\frac{m_1+m_2}{m_1m_2}</div>
+<div class="eq" data-no-i18n>\ddot x=-kx\cdot\frac1\mu\quad\Rightarrow\quad\mu\ddot x=-kx</div>
+<p>振動数を求めよう。最大の伸び A から始まる振動を余弦で表し、2 回微分して運動方程式と係数を比べる。</p>
+<div class="eq" data-no-i18n>x=A\cos\omega t,\qquad\ddot x=-\omega^2 A\cos\omega t=-\omega^2 x</div>
+<div class="eq" data-no-i18n>\mu(-\omega^2x)=-kx\quad\Rightarrow\quad\mu\omega^2=k</div>
 <div class="result" data-formula="reduced-mass" data-symbols="reduced masses omega spring pi nu"><strong>換算質量と角振動数</strong>
 <div class="eq" data-no-i18n>\mu=\frac{m_1m_2}{m_1+m_2}</div>
 <div class="eq" data-no-i18n>\omega=\sqrt{k/\mu}=2\pi\nu</div>
 </div>
 <p>片方の原子が非常に重いとき、換算質量は軽い原子の質量に近づく。HCl では Cl が H よりずっと重いので、計算値が H の質量に近いかを確認できる。</p>
+<div class="eq" data-no-i18n>m_2\gg m_1\quad\Rightarrow\quad\mu=\frac{m_1}{1+m_1/m_2}\simeq m_1</div>
 <h3 class="application" id="mass">応用｜¹H³⁵Cl の換算質量</h3><p>表から ¹H³⁵Cl の換算質量を kg で有効数字 3 桁まで求める。1 u = 1.66054 × 10⁻²⁷ kg とする。</p>
 <table><thead><tr><th>核種</th><th>m / u</th><th>存在率 / %</th></tr></thead><tbody><tr><td>¹H</td><td>1.0078</td><td>99.9885</td></tr><tr><td>²H</td><td>2.0140</td><td>0.0115</td></tr><tr><td>³⁵Cl</td><td>34.9688</td><td>75.76</td></tr><tr><td>³⁷Cl</td><td>36.9651</td><td>24.24</td></tr></tbody></table><p>結合の伸び縮みに使う質量は、二つの原子の換算質量 μ だ。核種が決まっているので、存在率で平均せず、¹H と ³⁵Cl の行の質量を使う。</p>
 <div class="eq" data-no-i18n>\begin{aligned}\mu&amp;=\frac{m_1m_2}{m_1+m_2}\\&amp;=\frac{1.0078\times34.9688}{1.0078+34.9688}\,\mathrm u\\&amp;=0.979568\ldots\,\mathrm u\end{aligned}</div>
@@ -82,9 +89,9 @@
 <text x="352" y="38" font-size="15" class="green">π/ω</text>
 <path class="green" stroke-width="2" d="M60,14 62.6,14 65.2,14.1 67.8,14.1 70.3,14.2 72.9,14.3 75.5,14.5 78.1,14.7 80.7,14.9 83.2,15.1 85.8,15.4 88.4,15.6 91,16 93.6,16.3 96.2,16.7 98.8,17 101.3,17.5 103.9,17.9 106.5,18.4 109.1,18.8 111.7,19.4 114.2,19.9 116.8,20.5 119.4,21 122,21.6 124.6,22.3 127.2,22.9 129.8,23.6 132.3,24.3 134.9,25 137.5,25.7 140.1,26.5 142.7,27.2 145.2,28 147.8,28.8 150.4,29.6 153,30.5 155.6,31.3 158.2,32.2 160.8,33.1 163.3,34 165.9,34.9 168.5,35.8 171.1,36.8 173.7,37.7 176.2,38.7 178.8,39.7 181.4,40.6 184,41.6 186.6,42.6 189.2,43.6 191.8,44.7 194.3,45.7 196.9,46.7 199.5,47.7 202.1,48.8 204.7,49.8 207.2,50.9 209.8,51.9 212.4,53 215,54 217.6,55 220.2,56.1 222.8,57.1 225.3,58.2 227.9,59.2 230.5,60.3 233.1,61.3 235.7,62.3 238.2,63.3 240.8,64.4 243.4,65.4 246,66.4 248.6,67.4 251.2,68.3 253.8,69.3 256.3,70.3 258.9,71.2 261.5,72.2 264.1,73.1 266.7,74 269.2,74.9 271.8,75.8 274.4,76.7 277,77.5 279.6,78.4 282.2,79.2 284.8,80 287.3,80.8 289.9,81.5 292.5,82.3 295.1,83 297.7,83.7 300.2,84.4 302.8,85.1 305.4,85.7 308,86.4 310.6,87 313.2,87.5 315.8,88.1 318.3,88.6 320.9,89.2 323.5,89.6 326.1,90.1 328.7,90.5 331.2,91 333.8,91.3 336.4,91.7 339,92 341.6,92.4 344.2,92.6 346.8,92.9 349.3,93.1 351.9,93.3 354.5,93.5 357.1,93.7 359.7,93.8 362.2,93.9 364.8,93.9 367.4,94 370,94"/></svg><figcaption>伸びを正とし、最大の伸び A から半周期を追う。平衡位置 x = 0 で速さが最大になり、最も縮んだ位置 −A で止まって引き返す。</figcaption></figure>
 <p>変位を U = kx²/2 に、速度を K = μẋ²/2 に入れる。二つを足すときは sin² + cos² = 1 を使う。</p>
-<div class="eq" data-no-i18n>U=\frac12kA^2\cos^2\omega t</div>
-<div class="eq" data-no-i18n>K=\frac12\mu A^2\omega^2\sin^2\omega t</div>
-<div class="eq" data-no-i18n>\mu\omega^2=k\quad\Rightarrow\quad K+U=\frac12kA^2</div>
+<div class="eq" data-no-i18n>U=\frac12kx^2=\frac12k(A\cos\omega t)^2</div>
+<div class="eq" data-no-i18n>K=\frac12\mu\dot x^2=\frac12\mu(-A\omega\sin\omega t)^2</div>
+<div class="eq" data-no-i18n>\begin{aligned}K+U&amp;=\frac{A^2}2(\underbrace{\mu\omega^2}_{k}\sin^2\omega t+k\cos^2\omega t)\\&amp;=\frac12 kA^2(\sin^2\omega t+\cos^2\omega t)=\frac12 kA^2\end{aligned}</div>
 <figure class="science"><svg viewBox="0 0 400 184" aria-hidden="true">
 <path class="green" stroke-width="1.6" d="M39 34V153H370"/>
 <text x="17" y="42" font-size="15" class="green">E</text>
@@ -102,6 +109,8 @@
 <h3 id="levels">振動準位と零点エネルギー</h3>
 <p>古典力学では振幅を連続的に変えられ、エネルギーも連続的に変わる。量子力学では、箱と同じように波動関数が満たす条件からエネルギーを選ぶ。</p>
 <p>箱の式の質量を μ に、ポテンシャルを kx²/2 に替える。今度は壁がないので、左右の無限遠で波動関数がゼロに近づき、規格化できることを求める。</p>
+<div class="eq" data-no-i18n>-\frac{\hbar^2}{2m}\psi^{\prime\prime}+U(x)\psi=E\psi</div>
+<div class="eq" data-no-i18n>m\to\mu,\qquad U(x)\to\frac12kx^2</div>
 <div class="eq" data-no-i18n>-\frac{\hbar^2}{2\mu}\psi^{\prime\prime}+\frac12kx^2\psi=E\psi</div>
 <p>この条件で方程式を解いた結果を使う。v は下から数えた準位の番号で、振動数 ν とは別の記号だ。</p>
 <div class="result" data-formula="vibrational-levels" data-symbols="ev vib hb omega zero"><strong>振動のエネルギー固有値</strong>
@@ -109,7 +118,8 @@
 <div class="eq" data-no-i18n>v=0,1,2,\ldots,\quad E_0=\frac12\hbar\omega</div>
 </div>
 <p>箱では n² の差が残った。振動では隣の準位から元の準位を引くと、v と 1/2 がともに消える。</p>
-<div class="eq" data-no-i18n>\begin{aligned}E_{v+1}-E_v&amp;=\left(v+1+\tfrac12-v-\tfrac12\right)\hbar\omega\\&amp;=\hbar\omega=h\nu\end{aligned}</div>
+<div class="eq" data-no-i18n>\begin{aligned}E_{v+1}&amp;=(v+1+\tfrac12)\hbar\omega\\E_v&amp;=(v+\tfrac12)\hbar\omega\end{aligned}</div>
+<div class="eq" data-no-i18n>\begin{aligned}E_{v+1}-E_v&amp;=\big[(v+1+\tfrac12)-(v+\tfrac12)\big]\hbar\omega\\&amp;=\hbar\omega=\frac h{2\pi}\cdot2\pi\nu=h\nu\end{aligned}</div>
 <figure class="science"><svg viewBox="0 0 400 213" aria-hidden="true">
 <path class="green" stroke-width="2" d="M200 185L387 185M387 185l-6.14 3.36M387 185l-6.14 -3.36"/><path class="green" stroke-width="2" d="M200 185L200 8M200 8l3.36 6.14M200 8l-3.36 6.14"/><text x="180" y="13" class="green" font-size="15">U</text><text x="389" y="202" class="green" font-size="15">x</text><text x="200" y="203" class="green" font-size="15">0</text><path class="green" stroke-width="2.3" d="M44,11.17 46,15.60 48,19.97 50,24.29 52,28.54 54,32.74 56,36.89 58,40.97 60,45.00 62,48.97 64,52.89 66,56.74 68,60.54 70,64.29 72,67.97 74,71.60 76,75.17 78,78.69 80,82.14 82,85.54 84,88.89 86,92.17 88,95.40 90,98.57 92,101.69 94,104.74 96,107.74 98,110.69 100,113.57 102,116.40 104,119.17 106,121.89 108,124.54 110,127.14 112,129.69 114,132.17 116,134.60 118,136.97 120,139.29 122,141.54 124,143.74 126,145.89 128,147.97 130,150.00 132,151.97 134,153.89 136,155.74 138,157.54 140,159.29 142,160.97 144,162.60 146,164.17 148,165.69 150,167.14 152,168.54 154,169.89 156,171.17 158,172.40 160,173.57 162,174.69 164,175.74 166,176.74 168,177.69 170,178.57 172,179.40 174,180.17 176,180.89 178,181.54 180,182.14 182,182.69 184,183.17 186,183.60 188,183.97 190,184.29 192,184.54 194,184.74 196,184.89 198,184.97 200,185.00 202,184.97 204,184.89 206,184.74 208,184.54 210,184.29 212,183.97 214,183.60 216,183.17 218,182.69 220,182.14 222,181.54 224,180.89 226,180.17 228,179.40 230,178.57 232,177.69 234,176.74 236,175.74 238,174.69 240,173.57 242,172.40 244,171.17 246,169.89 248,168.54 250,167.14 252,165.69 254,164.17 256,162.60 258,160.97 260,159.29 262,157.54 264,155.74 266,153.89 268,151.97 270,150.00 272,147.97 274,145.89 276,143.74 278,141.54 280,139.29 282,136.97 284,134.60 286,132.17 288,129.69 290,127.14 292,124.54 294,121.89 296,119.17 298,116.40 300,113.57 302,110.69 304,107.74 306,104.74 308,101.69 310,98.57 312,95.40 314,92.17 316,88.89 318,85.54 320,82.14 322,78.69 324,75.17 326,71.60 328,67.97 330,64.29 332,60.54 334,56.74 336,52.89 338,48.97 340,45.00 342,40.97 344,36.89 346,32.74 348,28.54 350,24.29 352,19.97 354,15.60 356,11.17"/><path class="red" stroke-width="2.5" d="M147 165h106"/><text x="276" y="170" class="red" font-size="13">v = 0</text><path class="red" stroke-width="2.5" d="M108 125h184"/><text x="315" y="130" class="red" font-size="13">v = 1</text><path class="red" stroke-width="2.5" d="M82 85h236"/><text x="341" y="90" class="red" font-size="13">v = 2</text><path class="red" stroke-width="2.5" d="M60 45h280"/><text x="363" y="50" class="red" font-size="13">v = 3</text><path class="purple" stroke-width="2" d="M72 124L72 88M72 88l3.36 6.14M72 88l-3.36 6.14"/><path class="purple" stroke-width="2" d="M72 88L72 124M72 124l-3.36 -6.14M72 124l3.36 -6.14"/><text x="46" y="110" class="purple" font-size="15">ℏω</text>
 </svg><figcaption>緑はポテンシャル、赤は許されるエネルギー。最低準位でも谷底から ℏω/2 だけ高く、隣の準位までの差は常に ℏω である。</figcaption></figure>
@@ -121,16 +131,23 @@
 <div class="eq" data-no-i18n>\langle x^2\rangle_v=\int_{-\infty}^{\infty}x^2|\psi_v(x)|^2\,dx</div>
 <div class="result" data-formula="displacement" data-symbols="shiftAvg shiftSq shift vib hb reduced omega spring"><strong>変位の平均と二乗平均</strong>
 <div class="eq" data-no-i18n>\langle x\rangle=0,\qquad\langle x^2\rangle=\left(v+\frac12\right)\frac{\hbar}{\mu\omega}</div>
-<div class="eq" data-no-i18n>\mu\omega=\sqrt{\mu k}\quad\Rightarrow\quad\langle x^2\rangle=\left(v+\tfrac12\right)\frac{\hbar}{\sqrt{\mu k}}</div>
+<div class="eq" data-no-i18n>\mu\omega=\mu\sqrt{\frac{k}{\mu}}=\sqrt{\mu k}</div>
+<div class="eq" data-no-i18n>\langle x^2\rangle_v=\left(v+\tfrac12\right)\frac{\hbar}{\sqrt{\mu k}}</div>
 </div>
-<p>同じ v で比べると、換算質量 μ が大きいほど、また結合が硬いほど分布は狭い。次に、変位 x を分子ごとの長さの尺度で割って無次元の ξ に直す。</p>
-<p>基底状態では v = 0 なので、二乗平均に残るのは ℏ/(2μω) だ。分子ごとに異なる広がりを共通の尺度で比べるため、ℏ/(μω) の平方根を長さの単位 ℓ に選ぶ。</p>
-<div class="eq" data-no-i18n>\ell=\sqrt{\frac{\hbar}{\mu\omega}},\quad \xi=\frac{x}{\ell},\quad\langle x^2\rangle_0=\frac{\ell^2}{2}</div>
+<p>同じ v なら、換算質量が大きいほど、また結合が硬いほど分布は狭い。では、分子によって幅が違う分布を、同じ目盛りで比べるにはどうすればよいだろう。</p>
+<p>まず v = 0 を代入する。右辺のうち、分子によって変わる ℏ/(μω) は長さの二乗の単位をもつ。その平方根を長さの単位 ℓ に選ぶ。</p>
+<div class="eq" data-no-i18n>\langle x^2\rangle_0=\left(0+\frac12\right)\frac{\hbar}{\mu\omega}=\frac{\hbar}{2\mu\omega}</div>
+<div class="eq" data-no-i18n>\ell=\sqrt{\frac{\hbar}{\mu\omega}}\quad\Rightarrow\quad\langle x^2\rangle_0=\frac{\ell^2}2</div>
+<p>ξ（クサイ）は変位 x が ℓ の何倍かを表す。長さどうしを割るので単位は消える。平衡位置なら ξ = 0、ℓ だけ伸びれば ξ = 1 だ。</p>
+<p>波動関数に現れる α はこの長さの二乗の逆数である。次の二つの書き方は同じ変位を表す。</p>
+<div class="result" data-formula="scaled-coordinate" data-symbols="xi xi0 x0 reduced omega hb shift lengthV alphaV spring"><strong>基底状態の無次元座標</strong>
+<div class="eq" data-no-i18n>\alpha=\frac1{\ell^2}=\frac{\mu\omega}{\hbar}=\frac{\sqrt{\mu k}}{\hbar}</div>
+<div class="eq" data-no-i18n>\xi=\frac x\ell=\sqrt{\alpha}\,x=\sqrt{\frac{\mu\omega}{\hbar}}x</div>
+<div class="eq" data-no-i18n>\langle\xi^2\rangle_0=\frac{\langle x^2\rangle_0}{\ell^2}=\frac12</div>
+</div>
 <details><summary>補足｜基底状態で ξ の二乗平均が 1/2 になる理由</summary>
-<div class="result" data-formula="scaled-coordinate" data-symbols="xi xi0 x0 reduced omega hb shift lengthV"><strong>基底状態の無次元座標</strong>
-<div class="eq" data-no-i18n>\xi=\frac{x}{\ell}=\sqrt{\frac{\mu\omega}{\hbar}}x</div>
-<div class="eq" data-no-i18n>\langle\xi^2\rangle_0=\frac{\mu\omega}{\hbar}\langle x^2\rangle_0=\frac{\mu\omega}{\hbar}\frac{\hbar}{2\mu\omega}=\frac12</div>
-</div>
+<div class="eq" data-no-i18n>\xi^2=\frac{x^2}{\ell^2}\quad\Rightarrow\quad\langle\xi^2\rangle_0=\frac{1}{\ell^2}\langle x^2\rangle_0</div>
+<div class="eq" data-no-i18n>\begin{aligned}\langle\xi^2\rangle_0&amp;=\frac{\mu\omega}{\hbar}\cdot\frac{\hbar}{2\mu\omega}=\frac12\end{aligned}</div>
 <p>1/2 は基底状態の ξ の二乗平均。実際の長さの二乗平均には上式の μ と k が残る。</p>
 </details>
 <h3 id="oscillator-waves">振動の波動関数と確率密度</h3>
@@ -139,7 +156,9 @@
 <div class="eq" data-no-i18n>\psi_v(x)=N_v H_v(\xi)e^{-\xi^2/2},\quad \xi=x/\ell</div>
 </div>
 
+<p>Hᵥ はエルミート多項式と呼ばれる。最初の二つを上式に入れ、中心 ξ = 0 で波が消えるかどうかを比べよう。</p>
 <div class="eq" data-no-i18n>H_0=1,\quad H_1=2\xi,\quad H_2=4\xi^2-2</div>
+<div class="eq" data-no-i18n>\begin{aligned}\psi_0&amp;=N_0\cdot1\cdot e^{-\xi^2/2},\quad\psi_0(0)=N_0\\\psi_1&amp;=N_1(2\xi)e^{-\xi^2/2},\quad\psi_1(0)=0\end{aligned}</div>
 <p>ガウス関数が遠方での減衰を決め、多項式の零点が v 個の節を決める。基底状態では中心の確率密度が最大で、第一励起状態では中心が節になる。</p>
 
 <p>左の波動関数を二乗すると、右の確率密度になる。下から順に、分子の振動エネルギーを一段ずつ上げて比べよう。</p>
@@ -189,10 +208,22 @@
 
 <p>古典的には、運動エネルギーがゼロになる位置で運動の向きが変わる。高い準位ほど外側の大きな山はこの折り返し点に近づく。波動関数はその外でもすぐには消えない。</p>
 <h3 id="hermite">エルミート多項式と規格化</h3>
-<p>上の解を振動の方程式に入れ、共通のガウス関数を除くと、多項式が満たす式が残る。ここでの微分は ξ について行う。</p>
+<p>節の位置を決める Hᵥ はどこから来るのだろう。振動の方程式に波動関数を代入し、すべての準位に共通のガウス関数を除くと、Hᵥ だけの方程式が残る。ダッシュは ξ による微分を表す。</p>
 <div class="eq" data-no-i18n>H_v^{\prime\prime}-2\xi H_v^{\prime}+2vH_v=0</div>
+<details><summary>補足｜ガウス関数を代入して項を消す手順</summary>
+<p>x = ℓξ と k = μω² を使い、運動エネルギーとポテンシャルを同じ単位 ℏω/2 で書く。</p>
+<div class="eq" data-no-i18n>\frac{d^2\psi}{dx^2}=\frac{\psi^{\prime\prime}}{\ell^2},\quad\ell^2=\frac{\hbar}{\mu\omega}</div>
+<div class="eq" data-no-i18n>-\underbrace{\frac{\hbar^2}{2\mu\ell^2}}_{\hbar\omega/2}\psi^{\prime\prime}+\underbrace{\frac{k\ell^2}{2}}_{\hbar\omega/2}\xi^2\psi=(v+\tfrac12)\hbar\omega\psi</div>
+<div class="eq" data-no-i18n>-\psi^{\prime\prime}+\xi^2\psi=(2v+1)\psi</div>
+<p>H = Hᵥ、G = exp(−ξ²/2) と略記する。積を 2 回微分して代入し、共通因子 NᵥG で割る。</p>
+<div class="eq" data-no-i18n>G^{\prime}=-\xi G,\quad\psi^{\prime}=N_vG(H^{\prime}-\xi H)</div>
+<div class="eq" data-no-i18n>\psi^{\prime\prime}=N_vG[H^{\prime\prime}-2\xi H^{\prime}+(\xi^2-1)H]</div>
+<div class="eq" data-no-i18n>\begin{aligned}&amp;-[H^{\prime\prime}-2\xi H^{\prime}+(\xi^2-1)H]\\&amp;\qquad+\xi^2H=(2v+1)H\end{aligned}</div>
+<div class="eq" data-no-i18n>H^{\prime\prime}-2\xi H^{\prime}+2vH=0</div>
+</details>
 <p>H₀ と H₁ から次の多項式を順に作るには漸化式を使う。例えば v = 1 なら H₂ = 2ξH₁ − 2H₀ だ。</p>
 <div class="eq" data-no-i18n>H_{v+1}=2\xi H_v-2vH_{v-1}</div>
+<div class="eq" data-no-i18n>H_2=2\xi(2\xi)-2\cdot1\cdot1=4\xi^2-2</div>
 <table class="model-map qdata "><thead><tr><th scope="col">v</th><th scope="col">Hᵥ(ξ)</th></tr></thead><tbody>
 <tr><th scope="row">0</th><td>1</td></tr>
 <tr><th scope="row">1</th><td>2ξ</td></tr>
@@ -202,24 +233,30 @@
 <tr><th scope="row">5</th><td>32ξ⁵ − 160ξ³ + 120ξ</td></tr>
 <tr><th scope="row">6</th><td>64ξ⁶ − 480ξ⁴ + 720ξ² − 120</td></tr>
 </tbody></table>
+<p>多項式で波の形が決まったら、全領域で粒子を見つける確率が 1 になるように Nᵥ を選ぶ。</p>
 <div class="eq" data-no-i18n>N_v=\frac1{\sqrt{\ell\,2^v v!\sqrt\pi}}</div>
 <details><summary>補足｜規格化定数の求め方</summary>
 <p>箱の内積と同じく、異なる準位では積分がゼロになる。ここではガウス関数二つの積が重みとなり、同じ準位の積分が規格化係数を決める。</p>
 <div class="eq" data-no-i18n>\int_{-\infty}^\infty H_jH_ve^{-\xi^2}d\xi=2^vv!\sqrt\pi\,\delta_{jv}</div>
 <p>δⱼᵥ は j = v のとき 1、それ以外は 0。dx = ℓ dξ を使うと規格化積分は次の形になる。</p>
+<div class="eq" data-no-i18n>\begin{aligned}1&amp;=\int_{-\infty}^{\infty}|N_v H_v e^{-\xi^2/2}|^2\,dx\\&amp;=N_v^2\ell\int_{-\infty}^{\infty}H_v^2 e^{-\xi^2}\,d\xi\end{aligned}</div>
 <div class="eq" data-no-i18n>1=N_v^2\,\ell\,2^v v!\sqrt\pi,\quad N_v=\frac1{\sqrt{\ell\,2^v v!\sqrt\pi}}</div>
 </details>
-<p>α = 1/ℓ² と書けば ξ = √α x となる。H₀ と H₁ を代入して二乗すると図の下の 2 段が得られる。</p>
+<p>図の下の 2 段を確かめよう。先ほどの ψ₀ と ψ₁ を二乗し、Nᵥ に v = 0、1 を入れる。</p>
+<div class="eq" data-no-i18n>\begin{aligned}|\psi_0|^2&amp;=\underbrace{N_0^2}_{1/(\ell\sqrt{\pi})}e^{-\xi^2}\\|\psi_1|^2&amp;=\underbrace{N_1^2}_{1/(2\ell\sqrt{\pi})}(2\xi)^2e^{-\xi^2}\end{aligned}</div>
 <div class="eq" data-no-i18n>\rho_0(x)=\frac{e^{-\xi^2}}{\ell\sqrt{\pi}},\qquad \rho_1(x)=2\xi^2\rho_0(x)</div>
 
 
 <h3 id="ir">振動を赤外スペクトルで読む</h3>
 <p>ここまでに求めた振動準位の差は、実験ではどこに現れるのだろう。</p>
+<details><summary>補足｜どの振動が赤外光を吸収するか</summary>
 <p>振動によって双極子モーメントが変化すると、準位差に合うエネルギーの赤外光を分子が吸収できる。</p>
-<p>ここでいう双極子モーメントは、分子の正負の電荷の偏りを表す量だ。吸収の位置は、箱で電子の遷移を調べたときと同じく、準位差を hc で割ればわかる。</p>
+<p>双極子モーメントは分子の正負の電荷の偏りを表す量である。</p>
+</details>
+<p>赤外光を吸収する振動について、吸収の位置を予測しよう。箱で電子の遷移を調べたときと同じく、準位差を hc で割ると波数になる。</p>
 <p>調和振動子の基本吸収では v = 0 から 1 に移る。二つの準位の差をとり、光子のエネルギーと等しくおく。</p>
 <div class="eq" data-no-i18n>E_1-E_0=\left(\frac32-\frac12\right)\hbar\omega=hc\tilde\nu</div>
-<div class="eq" data-no-i18n>\tilde\nu=\frac{\Delta E}{hc}=\frac{\hbar\omega}{hc}=\frac{\omega}{2\pi c}</div>
+<div class="eq" data-no-i18n>\tilde\nu=\frac{\Delta E}{hc}=\frac{(h/2\pi)\omega}{hc}=\frac{\omega}{2\pi c}</div>
 <p>横軸の波数は左ほど大きい。縦軸の透過率 T は、入射光のうち試料を通り抜けた光の割合だ。吸収が強いところほど曲線は下がる。谷の横位置を読むと、その振動のエネルギー差がわかる。</p>
 <figure class="science"><svg viewBox="0 0 400 344" aria-hidden="true">
 <text x="14" y="21" class="green" font-size="15">T</text>
@@ -332,6 +369,7 @@
 <p>では、吸収の位置から結合の硬さまで求められるだろうか。振動が一つだけの二原子分子に戻り、角振動数を換算質量と力の定数で表す。</p>
 <p>調和振動子では吸収で v が 1 増え、放出で 1 減る。隣り合う準位の間隔はどこでも ℏω なので、回転を考えなければ同じ振動の吸収は 1 本に重なる。光のエネルギーと等しく置こう。</p>
 <div class="eq" data-no-i18n>hc\tilde\nu=\hbar\omega=\frac{h}{2\pi}\sqrt{\frac{k}{\mu}}</div>
+<div class="eq" data-no-i18n>2\pi c\tilde\nu=\sqrt{\frac{k}{\mu}}\quad\Rightarrow\quad(2\pi c\tilde\nu)^2=\frac{k}{\mu}</div>
 <div class="result" data-formula="vibrational-absorption" data-symbols="vGap absorb hb omega wv pi light spring reduced"><strong>振動の選択律と吸収波数</strong>
 <div class="eq" data-no-i18n>\Delta v=\pm1,\quad\Delta E=\hbar\omega\quad(0\to1)</div>
 <div class="eq" data-no-i18n>\tilde\nu=\frac{1}{2\pi c}\sqrt{\frac k\mu}</div>
@@ -340,7 +378,7 @@
 
 <h3 class="application" id="force">応用｜¹H³⁵Cl の力の定数</h3><p>基本振動の波数 2.886 × 10³ cm⁻¹ から、力の定数を N/m で有効数字 3 桁まで求める。指定値は c = 2.998 × 10⁸ m/s、μ = 1.627 × 10⁻²⁷ kg。</p>
 <p>先ほどの μ は丸める前で 1.6266… × 10⁻²⁷ kg。ここでは指定値を使う。光速 c が m/s なので、波数も 1 cm⁻¹ = 100 m⁻¹ で換算する。</p>
-<div class="eq" data-no-i18n>\tilde\nu=2.886\times10^5\,\mathrm{m^{-1}}</div>
+<div class="eq" data-no-i18n>\tilde\nu=2.886\times10^3\times100\,\mathrm{m^{-1}}=2.886\times10^5\,\mathrm{m^{-1}}</div>
 <p>波数に光速を掛けると振動数 ν、さらに 2π を掛けると角振動数 ω になる。</p>
 <div class="eq" data-no-i18n>\begin{aligned}\omega&amp;=2\pi\nu=2\pi c\tilde\nu\\&amp;=2\pi(2.998\times10^8)(2.886\times10^5)\,\mathrm{s^{-1}}\\&amp;\approx5.436\times10^{14}\,\mathrm{s^{-1}}\end{aligned}</div>
 <p>調和振動子の式を二乗し、両辺に μ を掛ければ k が求まる。</p>

@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="/organic/chapter.css?v=a011a8e7faaa">
 <!-- chem:language -->
 <link rel="stylesheet" href="/assets/language.css?v=fe02da831ca4">
-<script defer src="/assets/language.js?v=2a77da57a4bb"></script>
+<script defer src="/assets/language.js?v=2f6cbd857278"></script>
 <link rel="stylesheet" href="/assets/layout.css?v=e4677ffabf81">
 <script defer src="/assets/layout.js?v=33cd07bc5fee"></script>
 <!-- /chem:language -->
@@ -29,7 +29,7 @@
 <script defer src="/physical/quantum/lesson.js?v=0651d31ce87a"></script>
 <link rel="stylesheet" href="/physical/quantum/lesson.css?v=efe904f8a44b">
 <link rel="stylesheet" href="/assets/formula-keys.css?v=3f62fe16cb15">
-<script defer src="/physical/quantum/formula-data.js?v=37aee8d03396"></script>
+<script defer src="/physical/quantum/formula-data.js?v=24937bd78d28"></script>
 <script defer src="/assets/formula-keys.js?v=7a1ef863c9e9"></script>
 </head>
 <body>
@@ -55,7 +55,8 @@
 </div>
 </section>
 <section><div class="sheet-formula" data-formula="sheet-photo" data-symbols="threshold work h kmax nu">
-<h2><a href="/physical/quantum/fundamentals/#photo">光電効果</a></h2><div class="eq" data-no-i18n>\nu_0=\frac{\Phi}{h},\qquad K_{\max}=h\nu-\Phi=h(\nu-\nu_0)\quad(\nu\ge\nu_0)</div>
+<h2><a href="/physical/quantum/fundamentals/#photo">光電効果</a></h2><div class="eq" data-no-i18n>\nu_0=\frac{\Phi}{h},\quad\nu\ge\nu_0</div>
+<div class="eq" data-no-i18n>K_{\max}=h\nu-\Phi=h(\nu-\nu_0)</div>
 <p>Φ は仕事関数。ν₀ より低い振動数では光子 1 個で電子を取り出せない。</p>
 </div>
 </section>
@@ -95,7 +96,8 @@
 <section><div class="sheet-formula" data-formula="sheet-gas" data-symbols="pressure amount R temp volume partial">
 <h2><a href="/physical/quantum/fundamentals/#gas">偏微分で固定する量</a></h2>
 <p>ここでの p は圧力。物質量 n と温度 T を固定し、体積 V だけを変える。</p>
-<div class="eq" data-no-i18n>pV=nRT\quad\Rightarrow\quad p=\frac{nRT}V,\quad\left(\frac{\partial p}{\partial V}\right)_{n,T}=-\frac{nRT}{V^2}=-\frac pV</div>
+<div class="eq" data-no-i18n>pV=nRT\quad\Rightarrow\quad p=\frac{nRT}V</div>
+<div class="eq" data-no-i18n>\left(\frac{\partial p}{\partial V}\right)_{n,T}=-\frac{nRT}{V^2}=-\frac{pV}{V^2}=-\frac pV</div>
 </div>
 <div class="examples"><a href="/physical/quantum/fundamentals/#gas">応用｜理想気体の圧力と体積</a></div></section>
 <section><div class="sheet-formula" data-formula="sheet-operators" data-symbols="opP imag hb deriv x op wave eig order exponential mean star integral dx angular px h lambda expFunc diff">
@@ -156,14 +158,16 @@
 <h2><a href="/physical/quantum/models/box/#multi">多次元の箱の中の粒子</a></h2><p>長方形の辺の長さを a、b とする。</p><div class="eq" data-no-i18n>E=\frac{h^2}{8m}\left(\frac{n_x^2}{a^2}+\frac{n_y^2}{b^2}\right)</div>
 </div>
 </section>
-</article><h2 id="group2">調和振動子</h2><p>μ は換算質量、k は力の定数。</p><article class="sheet panel"><section><div class="sheet-formula" data-formula="sheet-vibration" data-symbols="reduced masses omega spring pi nu ev vib hb shiftSq shift xi xi0 vGap zero absorb wv lambda light h lengthV">
+</article><h2 id="group2">調和振動子</h2><p>μ は換算質量、k は力の定数。</p><article class="sheet panel"><section><div class="sheet-formula" data-formula="sheet-vibration" data-symbols="reduced masses omega spring pi nu ev vib hb shiftSq shift xi xi0 vGap zero absorb wv lambda light h lengthV x0 alphaV">
 <h2><a href="/physical/quantum/models/vibration/#vibration">換算質量と振動準位</a></h2><div class="eq" data-no-i18n>\mu=\frac{m_1m_2}{m_1+m_2},\quad\omega=\sqrt{k/\mu}=2\pi\nu</div>
 <div class="eq" data-no-i18n>E_v=(v+\tfrac12)\hbar\omega,\quad v=0,1,2,\ldots</div>
 <div class="eq" data-no-i18n>\langle x^2\rangle=(v+\tfrac12)\frac{\hbar}{\mu\omega}=(v+\tfrac12)\frac{\hbar}{\sqrt{\mu k}}</div>
-<div class="eq" data-no-i18n>\ell=\sqrt{\frac{\hbar}{\mu\omega}},\quad\xi=\frac{x}{\ell}=\sqrt{\frac{\mu\omega}{\hbar}}x,\qquad\langle\xi^2\rangle_0=\frac12</div>
+<div class="eq" data-no-i18n>\ell=\sqrt{\frac{\hbar}{\mu\omega}},\quad\alpha=\frac{1}{\ell^2}=\frac{\mu\omega}{\hbar}</div>
+<div class="eq" data-no-i18n>\xi=\frac{x}{\ell}=\sqrt{\alpha}\,x=\sqrt{\frac{\mu\omega}{\hbar}}x</div>
+<div class="eq" data-no-i18n>\langle\xi^2\rangle_0=\frac{\langle x^2\rangle_0}{\ell^2}=\frac{\hbar}{2\mu\omega}\frac{\mu\omega}{\hbar}=\frac12</div>
 <div class="eq" data-no-i18n>\Delta v=\pm1,\qquad E_1-E_0=\hbar\omega=h\nu=hc\tilde\nu</div>
 <div class="eq" data-no-i18n>\tilde\nu=\frac{\nu}{c}=\frac{1}{2\pi c}\sqrt{\frac k\mu},\quad k=\mu(2\pi c\tilde\nu)^2</div>
-<p>赤外吸収には双極子モーメントの変化が必要。v は振動量子数、ν は振動数、ν̃ = 1/λ は光の波数。</p>
+<p>v は振動量子数、ν は振動数、ν̃ = 1/λ は光の波数。ξ は変位 x を長さ ℓ で測った値。</p>
 </div>
 <div class="qlinks"><a href="/physical/quantum/models/vibration/#hermite">エルミート多項式と規格化</a><a href="/physical/quantum/models/vibration/#diatomics">二原子分子の振動波数・力の定数・結合長</a></div>
 <div class="examples"><a href="/physical/quantum/models/vibration/#mass">応用｜¹H³⁵Cl の換算質量</a><a href="/physical/quantum/models/vibration/#force">応用｜¹H³⁵Cl の力の定数</a></div></section>

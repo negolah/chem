@@ -82,6 +82,7 @@ window.ChemFormulaData = {
   shift: ["x","","m","振動では平衡位置からの変位","振动时相对平衡位置的位移","Displacement from equilibrium in a vibration"],
   shiftAvg: ["\\langle x\\rangle","0","m","平衡位置からの変位の平均","相对平衡位置的平均位移","Mean displacement from equilibrium"],
   shiftSq: ["\\langle x^2\\rangle","","m²","変位の二乗平均","位移平方的平均值","Mean squared displacement"],
+  alphaV: ["\\alpha","1/\\ell^2=\\mu\\omega/\\hbar","m⁻²","変位を無次元化するために使う長さの尺度の二乗の逆数","特征长度平方的倒数，用于把位移化为无量纲坐标","Reciprocal of the squared oscillator length, used to scale displacement"],
   xi: ["\\xi","\\sqrt{\\mu\\omega/\\hbar}\\,x",["無次元","无量纲","Dimensionless"],"変位 x を長さ ℓ で割った無次元座標","位移 x 除以特征长度 ℓ 得到的无量纲坐标","Dimensionless displacement x/ℓ"],
   xi0: ["\\langle\\xi^2\\rangle_0","1/2",["無次元","无量纲","Dimensionless"],"添字 0 は基底状態での平均を示す","下标 0 表示在基态取平均","Mean square in the ground state, indicated by 0"],
   x0: ["\\langle x^2\\rangle_0","\\hbar/(2\\mu\\omega)","m²","基底状態での変位の二乗平均","基态的均方位移","Mean squared displacement in the ground state"],

@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="/organic/chapter.css?v=a011a8e7faaa">
 <!-- chem:language -->
 <link rel="stylesheet" href="/assets/language.css?v=fe02da831ca4">
-<script defer src="/assets/language.js?v=2a77da57a4bb"></script>
+<script defer src="/assets/language.js?v=2f6cbd857278"></script>
 <link rel="stylesheet" href="/assets/layout.css?v=e4677ffabf81">
 <script defer src="/assets/layout.js?v=33cd07bc5fee"></script>
 <!-- /chem:language -->
@@ -29,7 +29,7 @@
 <script defer src="/physical/quantum/lesson.js?v=0651d31ce87a"></script>
 <link rel="stylesheet" href="/physical/quantum/lesson.css?v=efe904f8a44b">
 <link rel="stylesheet" href="/assets/formula-keys.css?v=3f62fe16cb15">
-<script defer src="/physical/quantum/formula-data.js?v=37aee8d03396"></script>
+<script defer src="/physical/quantum/formula-data.js?v=24937bd78d28"></script>
 <script defer src="/assets/formula-keys.js?v=7a1ef863c9e9"></script>
 </head>
 <body>
@@ -47,21 +47,27 @@
 <p>質量中心 G から左右に測った距離を r₁、r₂ とする。G では質量と距離の積が左右でつり合う。</p>
 <div class="eq" data-no-i18n>m_1r_1=m_2r_2,\quad r=r_1+r_2</div>
 <p>r₂ = r − r₁ を左の式に入れると (m₁ + m₂)r₁ = m₂r となる。</p>
+<div class="eq" data-no-i18n>m_1r_1=m_2(r-r_1)\ \Rightarrow\ (m_1+m_2)r_1=m_2r</div>
+<div class="eq" data-no-i18n>r_2=r-\frac{m_2r}{m_1+m_2}=\frac{m_1r}{m_1+m_2}</div>
 <div class="eq" data-no-i18n>r_1=\frac{m_2r}{m_1+m_2},\quad r_2=\frac{m_1r}{m_1+m_2}</div>
 <p>回転のしにくさを表す慣性モーメント I は、各質量に回転軸からの距離の二乗を掛けて足したものだ。代入すると、振動で使った換算質量 μ が再び現れる。</p>
-<div class="eq" data-no-i18n>\begin{aligned}I&amp;=m_1r_1^2+m_2r_2^2\\&amp;=\frac{m_1m_2^2+m_2m_1^2}{(m_1+m_2)^2}r^2\\&amp;=\frac{m_1m_2}{m_1+m_2}r^2=\mu r^2\end{aligned}</div>
+<div class="eq" data-no-i18n>\begin{aligned}I&amp;=m_1r_1^2+m_2r_2^2\\&amp;=m_1\left(\frac{m_2r}{m_1+m_2}\right)^2+m_2\left(\frac{m_1r}{m_1+m_2}\right)^2\\&amp;=\frac{m_1m_2^2+m_2m_1^2}{(m_1+m_2)^2}r^2\\&amp;=\frac{m_1m_2}{m_1+m_2}r^2=\mu r^2\end{aligned}</div>
 <p>まず平面内の回転を考える。平面波の位相 kx のように、角度 φ に比例する位相 mφ を使う。一周すると同じ向きなので、波も同じ値に戻らなければならない。</p>
 
 <div class="result" data-formula="plane-rotation" data-symbols="lz rotPsi azimuth planar imag hb prop pi"><strong>平面回転の角運動量</strong>
 <div class="eq" data-no-i18n>\psi(\varphi)\propto e^{im\varphi},\quad\psi(\varphi+2\pi)=\psi(\varphi)</div>
 <p>一周で位相が 2π の整数倍だけ変わればよい。ここでの m はその整数を表す量子数で、質量とは区別する。</p>
-<div class="eq" data-no-i18n>e^{im(\varphi+2\pi)}=e^{im\varphi}\Rightarrow e^{2\pi im}=1</div>
+<div class="eq" data-no-i18n>e^{im(\varphi+2\pi)}=e^{im\varphi}e^{2\pi im}=e^{im\varphi}</div>
+<div class="eq" data-no-i18n>e^{2\pi im}=1</div>
 <div class="eq" data-no-i18n>m=0,\pm1,\pm2,\ldots</div>
 <p>平面波では x で微分して運動量を求めた。回転では φ で微分して、回転軸に沿う角運動量を求める。出てくる係数は ℏk から ℏm に変わる。</p>
+<div class="eq" data-no-i18n>\frac{d}{d\varphi}e^{im\varphi}=im\,e^{im\varphi}</div>
 <div class="eq" data-no-i18n>\hat L_z\psi=-i\hbar\frac{d\psi}{d\varphi}=-i\hbar(im)\psi=m\hbar\psi</div>
 </div>
 <p>直線運動で運動エネルギーを p²/(2m) と書いたように、回転では角運動量と慣性モーメント I を使う。角速度を ω とすると、回転軸方向の角運動量は Iω だ。</p>
-<div class="eq" data-no-i18n>L_z=I\omega,\quad K=\frac12 I\omega^2=\frac{L_z^2}{2I}</div>
+<div class="eq" data-no-i18n>L_z=I\omega\quad\Rightarrow\quad\omega=\frac{L_z}{I}</div>
+<div class="eq" data-no-i18n>K=\frac12 I\omega^2=\frac12 I\left(\frac{L_z}I\right)^2=\frac{L_z^2}{2I}</div>
+<p>自由回転では、この運動エネルギーが全エネルギーだ。先ほどの角運動量の固有値を入れる。</p>
 <div class="eq" data-no-i18n>E_m=\frac{(m\hbar)^2}{2I}=\frac{m^2\hbar^2}{2I}</div>
 <div class="eq" data-no-i18n>\frac{(\hbar m)^2}{2I}=\frac{(-\hbar m)^2}{2I}</div>
 <p>m の符号が異なる二つの波は逆向きの回転に対応する。エネルギーには m の二乗が入るため、回転の向きでエネルギーは変わらない。</p>
@@ -70,16 +76,23 @@
 <p>平面では x、y を半径 r と方位角 φ で表す。円周上を動くときは r が一定で、φ だけが変わる。</p>
 <div class="eq" data-no-i18n>x=r\cos\varphi,\qquad y=r\sin\varphi</div>
 <div class="eq" data-no-i18n>r=\sqrt{x^2+y^2},\qquad \tan\varphi=\frac yx</div>
-<p>同じ回転エネルギーを、今度はシュレディンガー方程式から確かめよう。</p>
+<p>平面内で求めたエネルギーを、波の方程式からも確かめよう。直交座標の二階微分の和を ∇² と書く。これを r と φ で書き直せば、回転に必要な φ の微分だけを取り出せる。</p>
+<div class="eq" data-no-i18n>\hat H=-\frac{\hbar^2}{2\mu}\nabla^2_{\rm plane},\quad\nabla^2_{\rm plane}=\partial_x^2+\partial_y^2</div>
 <p>x を変えると r と φ が両方変わる。連鎖律で ∂ₓ を二つに分け、y にも同じ操作をする。∂ᵣ と ∂φ はそれぞれ r、φ についての偏微分を表す。</p>
+<div class="eq" data-no-i18n>\partial_x=\frac{\partial r}{\partial x}\partial_r+\frac{\partial\varphi}{\partial x}\partial_\varphi</div>
+<div class="eq" data-no-i18n>2r\,\partial_x r=2x,\qquad\frac{\partial_x\varphi}{\cos^2\varphi}=-\frac{y}{x^2}</div>
 <div class="eq" data-no-i18n>\begin{aligned}\frac{\partial r}{\partial x}&amp;=\frac xr=\cos\varphi\\\frac{\partial\varphi}{\partial x}&amp;=-\frac y{r^2}=-\frac{\sin\varphi}r\end{aligned}</div>
+<div class="eq" data-no-i18n>\partial_y r=\frac yr=\sin\varphi,\qquad\partial_y\varphi=\frac x{r^2}=\frac{\cos\varphi}r</div>
 <div class="eq" data-no-i18n>\begin{aligned}\partial_x&amp;=\cos\varphi\,\partial_r-\frac{\sin\varphi}{r}\partial_\varphi\\\partial_y&amp;=\sin\varphi\,\partial_r+\frac{\cos\varphi}{r}\partial_\varphi\end{aligned}</div>
 <p>係数も微分しながらもう一度ずつ微分する。∂ₓ² と ∂ᵧ² を足すと混合微分が消え、半径と角度の項が残る。</p>
+<div class="eq" data-no-i18n>\partial_r\partial_\varphi:\quad 2\cos\varphi\frac{-\sin\varphi}r+2\sin\varphi\frac{\cos\varphi}r=0</div>
 <div class="eq" data-no-i18n>\begin{aligned}\nabla^2_{\rm plane}&amp;=\partial_r^2+\frac1r\partial_r+\frac1{r^2}\partial_\varphi^2\\&amp;=\frac1r\partial_r(r\partial_r)+\frac1{r^2}\partial_\varphi^2\end{aligned}</div>
 <p>半径が変わらないので第1項はゼロになる。残った第2項に −ℏ²/(2μ) を掛け、μr² を I と書く。</p>
+<div class="eq" data-no-i18n>\hat H\psi=-\frac{\hbar^2}{2\mu}\left(0+\frac1{r^2}\frac{d^2\psi}{d\varphi^2}\right)</div>
 <div class="eq" data-no-i18n>\hat H=-\frac{\hbar^2}{2I}\frac{d^2}{d\varphi^2}</div>
 <div class="eq" data-no-i18n>\frac{d^2}{d\varphi^2}e^{im\varphi}=(im)^2e^{im\varphi}=-m^2e^{im\varphi}</div>
 <p>二階微分の負号と演算子の負号が消え、先ほどのエネルギーが得られる。</p>
+<div class="eq" data-no-i18n>\hat H\psi=-\frac{\hbar^2}{2I}(-m^2\psi)=\frac{m^2\hbar^2}{2I}\psi</div>
 <div class="eq" data-no-i18n>L_z=m\hbar,\quad E_m=\frac{m^2\hbar^2}{2I}</div>
 
 <h3 id="sphere">円から球面へ</h3>
@@ -107,57 +120,74 @@
 <p>ここで ∂ₓ は x による偏微分を表す。x を変えると r、θ、φ が変わるので、連鎖律で三つの項に分ける。</p>
 <div class="eq" data-no-i18n>\partial_x=\frac{\partial r}{\partial x}\partial_r+\frac{\partial\theta}{\partial x}\partial_\theta+\frac{\partial\varphi}{\partial x}\partial_\varphi</div>
 <p>例えば r² = x² + y² + z² より、∂r/∂x = x/r = sin θ cos φ となる。y、z についても同様に書き換え、二階微分を足すと、距離の変化と向きの変化が分かれる。</p>
+<div class="eq" data-no-i18n>2r\,\partial_x r=2x\ \Rightarrow\ \partial_xr=\frac{r\sin\theta\cos\varphi}r</div>
 <div class="eq" data-no-i18n>\nabla^2=\frac1{r^2}\partial_r(r^2\partial_r)+\frac{\Lambda^2}{r^2}</div>
 <p>第1項は半径方向、第2項は角度方向を表す。角度だけを含む部分を Λ² と書いた。</p>
 <div class="eq" data-no-i18n>\Lambda^2=\frac{1}{\sin\theta}\partial_\theta(\sin\theta\,\partial_\theta)+\frac{1}{\sin^2\theta}\partial_\varphi^2</div>
 <h3>偏微分の計算を追う</h3>
 <p>y と z を固定する。z = r cos θ と tan φ = y/x を x で微分し、先ほど求めた ∂r/∂x を使う。</p>
 <div class="eq" data-no-i18n>0=\cos\theta\,\partial_x r-r\sin\theta\,\partial_x\theta</div>
+<div class="eq" data-no-i18n>\partial_x\theta=\frac{\cos\theta}{r\sin\theta}\underbrace{(\sin\theta\cos\varphi)}_{\partial_x r}</div>
 <div class="eq" data-no-i18n>\partial_x\theta=\frac{\cos\theta\cos\varphi}{r}</div>
+<div class="eq" data-no-i18n>\frac{\partial_x\varphi}{\cos^2\varphi}=-\frac y{x^2},\qquad\cos^2\varphi=\frac{x^2}{x^2+y^2}</div>
 <div class="eq" data-no-i18n>\partial_x\varphi=-\frac{y}{x^2+y^2}=-\frac{\sin\varphi}{r\sin\theta}</div>
 <p>同じ手順で三方向の微分をそろえる。</p>
 <div class="eq" data-no-i18n>\begin{aligned}\partial_x&=\sin\theta\cos\varphi\,\partial_r\\&+\frac{\cos\theta\cos\varphi}{r}\partial_\theta-\frac{\sin\varphi}{r\sin\theta}\partial_\varphi\end{aligned}</div>
 <div class="eq" data-no-i18n>\begin{aligned}\partial_y&=\sin\theta\sin\varphi\,\partial_r\\&+\frac{\cos\theta\sin\varphi}{r}\partial_\theta+\frac{\cos\varphi}{r\sin\theta}\partial_\varphi\end{aligned}</div>
 <div class="eq" data-no-i18n>\partial_z=\cos\theta\,\partial_r-\frac{\sin\theta}{r}\partial_\theta</div>
 <p>もう一度微分するときは、係数も微分する。例えば ∂ᵣ の係数 x/r、y/r、z/r から次の項が生じる。</p>
+<div class="eq" data-no-i18n>\partial_x\!\left(\frac{x}{r}\right)=\frac1r-\frac{x}{r^2}\underbrace{\frac{x}{r}}_{\partial_xr}</div>
 <div class="eq" data-no-i18n>\partial_x\frac{x}{r}+\partial_y\frac{y}{r}+\partial_z\frac{z}{r}=\frac3r-\frac{r^2}{r^3}=\frac2r</div>
 <p>三方向を足すと混合微分の係数はゼロになる。残る項をまとめると、上の式と一致する。</p>
 <div class="eq" data-no-i18n>\begin{aligned}\nabla^2&=\partial_r^2+\frac2r\partial_r\\&+\frac1{r^2}\left(\partial_\theta^2+\cot\theta\,\partial_\theta+\frac{\partial_\varphi^2}{\sin^2\theta}\right)\end{aligned}</div>
+<div class="eq" data-no-i18n>\frac{1}{r^2}\partial_r(r^2\partial_r)=\partial_r^2+\frac2r\partial_r</div>
+<div class="eq" data-no-i18n>\frac1{\sin\theta}\partial_\theta(\sin\theta\,\partial_\theta)=\partial_\theta^2+\frac{\cos\theta}{\sin\theta}\partial_\theta</div>
 
 <p>剛体回転子では結合長 r が一定なので、波動関数は向きだけで決まる。半径方向の微分はゼロになり、残った項の μr² を慣性モーメント I に置き換えられる。</p>
 <div class="eq" data-no-i18n>\partial_r\psi=0\quad\Rightarrow\quad\nabla^2\psi=\frac{\Lambda^2\psi}{r^2}</div>
+<div class="eq" data-no-i18n>\hat H\psi=-\frac{\hbar^2}{2\mu}\left(\frac{\Lambda^2\psi}{r^2}\right),\quad I=\mu r^2</div>
 <div class="eq" data-no-i18n>-\frac{\hbar^2}{2\mu r^2}\Lambda^2\psi=-\frac{\hbar^2}{2I}\Lambda^2\psi=E\psi</div>
 <h3>球面上で許される波とエネルギー</h3>
 <p>円周上と同じく、一周したら波動関数は元に戻る。さらに球面の両極でも値が有限で一つに決まる。この条件を満たす角度の固有関数が球面調和関数 Y である。</p>
 <p>角度を表す波動関数を Y とし、エネルギーを含む定数を β とおく。こうすると、角度の方程式を解いて β が決まれば、エネルギーも決まる。</p>
+<div class="eq" data-no-i18n>-\frac{\hbar^2}{2I}\Lambda^2Y=EY\ \Rightarrow\ -\Lambda^2Y=\underbrace{\frac{2IE}{\hbar^2}}_{\beta}Y</div>
 <div class="result" data-formula="angular-equation" data-symbols="angularPart harmonics angles inertia energy hb"><strong>角度の固有値方程式</strong>
 <div class="eq" data-no-i18n>-\Lambda^2Y=\beta Y,\qquad\beta=\frac{2IE}{\hbar^2}</div>
 </div>
 <h3>θ と φ で方程式を書き下す</h3>
 <p>Λ² の式を代入し、両辺に sin² θ を掛けて分母を払う。</p>
+<div class="eq" data-no-i18n>\Lambda^2Y+\beta Y=0</div>
+<div class="eq" data-no-i18n>\frac{\partial_\theta(\sin\theta\,\partial_\theta Y)}{\sin\theta}+\frac{\partial_\varphi^2Y}{\sin^2\theta}+\beta Y=0</div>
 <div class="eq" data-no-i18n>\begin{aligned}&amp;\sin\theta\,\partial_\theta(\sin\theta\,\partial_\theta Y)\\&amp;\quad+\partial_\varphi^2 Y+\beta\sin^2\theta\,Y=0\end{aligned}</div>
 
 <p>球面全体で一価かつ有限な解を選ぶと、β は J(J + 1) に限られる。J = 0, 1, 2, … は回転準位を表し、M は角運動量の z 成分を区別する。β の定義から E を求めよう。</p>
-<div class="eq" data-no-i18n>E_J=\frac{\hbar^2}{2I}\beta,\qquad\beta=J(J+1)</div>
+<div class="eq" data-no-i18n>\frac{2IE_J}{\hbar^2}=\beta=J(J+1)</div>
+<div class="eq" data-no-i18n>E_J=\frac{\hbar^2}{2I}\beta=\frac{\hbar^2}{2I}J(J+1)</div>
 <details><summary>補足｜球面調和関数を代入して J = 0, 1 を確かめる</summary>
 <p>最初の二つの準位で式の読み方を確かめよう。解 Y の添字 J は回転準位、M は角運動量の z 成分を区別する。ここでは φ に依存しない M = 0 の規格化した解を使う。</p>
 <div class="eq" data-no-i18n>Y_{00}=\frac1{\sqrt{4\pi}},\quad Y_{10}=\sqrt{\frac3{4\pi}}\cos\theta</div>
 <p>定数の Y₀₀ はどの向きでも同じなので、微分するとゼロになる。Y₁₀ では cos θ の部分だけが変化する。</p>
+<div class="eq" data-no-i18n>\sin\theta\,\frac{d}{d\theta}\cos\theta=-\sin^2\theta</div>
 <div class="eq" data-no-i18n>\Lambda^2\cos\theta=\frac{1}{\sin\theta}\frac{d}{d\theta}(-\sin^2\theta)=-2\cos\theta</div>
 <p>方程式の左辺は −Λ²Y なので、元の関数に掛かる係数 β は順に 0 と 2 になる。β の式を E について解く。</p>
 <div class="eq" data-no-i18n>E=\frac{\hbar^2}{2I}\beta</div>
 <div class="eq" data-no-i18n>E_0=0,\qquad E_1=\frac{\hbar^2}{2I}\times2</div>
 </details>
+<details><summary>補足｜角運動量の二乗と回転エネルギー</summary>
 <p>角運動量の二乗を表す演算子は −ℏ²Λ² なので、同じ関係を角運動量でも書ける。</p>
 <div class="eq" data-no-i18n>\hat H=-\frac{\hbar^2}{2I}\Lambda^2=\frac{\hat L^2}{2I}</div>
+<div class="eq" data-no-i18n>\hat L^2Y_{JM}=\hbar^2(-\Lambda^2Y_{JM})=\hbar^2\beta Y_{JM}</div>
 <div class="result" data-formula="angular-square" data-symbols="lSq harmonics jm hb"><strong>角運動量の二乗</strong>
 <div class="eq" data-no-i18n>\hat L^2Y_{JM}=\hbar^2J(J+1)Y_{JM}</div>
 </div>
+</details>
+<p>エネルギーは J だけで決まる。同じ J に対して M は −J から J まで 1 ずつ変わるので、状態の数 gⱼ は両端を含めて数える。</p>
+<div class="eq" data-no-i18n>g_J=J-(-J)+1=2J+1</div>
 <div class="result" data-formula="rotation" data-symbols="rotE J hb inertia deg"><strong>三次元の回転準位</strong>
 <div class="eq" data-no-i18n>E_J=\frac{\hbar^2}{2I}J(J+1)</div>
 <div class="eq" data-no-i18n>J=0,1,2,\ldots,\qquad g_J=2J+1</div>
 </div>
-<p>外場がなければ、同じ J で磁気量子数 M が −J から J まで異なる状態はすべて同じエネルギーをもつ。この数が縮重度だ。例えば J = 1 なら M = −1、0、1 の 3 状態がある。</p>
+<p>外場がないとき、このようにエネルギーが等しい状態の数を縮重度という。例えば J = 1 なら M = −1、0、1 の 3 状態がある。</p>
 <h3 id="harmonics">球面調和関数の一覧（ℓ = 0～3）</h3>
 <p>角度の解を表にするときは J、M をそれぞれ ℓ、mℓ と書く。φ は方位角。± と ∓ は mℓ が正なら上の符号、負なら下の符号を選ぶ。関数全体の符号を変えても確率密度は変わらない。</p>
 <table class="model-map qdata harmonics"><thead><tr><th scope="col">ℓ</th><th scope="col">mℓ</th><th scope="col">Y(θ, φ)</th></tr></thead><tbody>
@@ -174,16 +204,22 @@
 </tbody></table>
 
 <h3 id="rotation-lines">回転準位から吸収線へ</h3>
-<p>次に、どの二つの準位の差が光に現れるかを考える。HCl のように分子に正負の電荷の偏りがあると、回転によってその向きが変わる。このような永久双極子をもつ分子の純回転遷移では ΔJ = ±1 が許される。</p>
+<p>回転準位が決まった。次に、どの準位の間で光を吸収できるかを選択律で絞る。HCl のような二原子分子の純回転スペクトルでは、振動状態は変わらず、回転量子数は一つだけ変わる。</p>
+<div class="eq" data-no-i18n>\Delta J=\pm1,\quad h\nu_J=E_{J+1}-E_J\;(J\to J+1)</div>
+<details><summary>補足｜HCl の回転と永久双極子</summary>
+<p>HCl では正負の電荷の中心がずれており、分子は永久双極子をもつ。分子が回転するとその向きが変わるため、光の電場と相互作用できる。</p>
+</details>
 <p>光を吸収すると J から J + 1 へ移る。二つのエネルギーを引くと共通の因子 J + 1 が残る。差を h で割れば吸収線の振動数がわかる。</p>
+<div class="eq" data-no-i18n>\begin{aligned}E_{J+1}&amp;=\frac{\hbar^2}{2I}(J+1)(J+2)\\E_J&amp;=\frac{\hbar^2}{2I}J(J+1)\end{aligned}</div>
 <div class="eq" data-no-i18n>\begin{aligned}E_{J+1}-E_J&amp;=\frac{\hbar^2}{2I}(J+1)\big[(J+2)-J\big]\\&amp;=\frac{\hbar^2}{2I}(J+1)\times 2\\&amp;=\frac{\hbar^2}{I}(J+1)\end{aligned}</div>
-<div class="eq" data-no-i18n>\nu_J=\frac{E_{J+1}-E_J}{h}=\frac{h(J+1)}{4\pi^2I}</div>
+<div class="eq" data-no-i18n>\begin{aligned}\nu_J&amp;=\frac{E_{J+1}-E_J}{h}=\frac{\hbar^2}{Ih}(J+1)\\&amp;=\frac{(h/2\pi)^2}{Ih}(J+1)=\frac{h(J+1)}{4\pi^2I}\end{aligned}</div>
 <p>ここまでで求めたのは吸収線 1 本の位置だ。実験で隣り合う 2 本の間隔を読むなら、次の線の振動数から今の振動数をもう一度引く。</p>
-<div class="eq" data-no-i18n>\Delta\nu=\nu_{J+1}-\nu_J=\frac{h}{4\pi^2 I}\big[(J+2)-(J+1)\big]</div>
+<div class="eq" data-no-i18n>\begin{aligned}\Delta\nu&amp;=\nu_{J+1}-\nu_J\\&amp;=\frac{h(J+2)}{4\pi^2I}-\frac{h(J+1)}{4\pi^2I}\\&amp;=\frac h{4\pi^2I}\big[(J+2)-(J+1)\big]\end{aligned}</div>
 <div class="result" data-formula="rotational-spacing" data-symbols="inertia reduced bond spacing h pi"><strong>隣り合う吸収線の間隔</strong>
 <div class="eq" data-no-i18n>I=\mu r^2,\quad\Delta\nu=\frac h{4\pi^2I}</div>
 </div>
 <p>線間隔の半分を回転定数 B と書く。波数で表す場合は、振動数と同じように B も光速 c で割る。</p>
+<div class="eq" data-no-i18n>B=\frac{\Delta\nu}{2}=\frac12\cdot\frac{h}{4\pi^2 I},\qquad \nu_J=\Delta\nu(J+1)</div>
 <div class="result" data-formula="rotational-constant" data-symbols="B h pi inertia freqJ J Bwave light waveJ"><strong>回転定数と吸収線の位置</strong>
 <div class="eq" data-no-i18n>B=\frac{h}{8\pi^2 I},\qquad\nu_J=2B(J+1)</div>
 <div class="eq" data-no-i18n>\tilde B=\frac Bc,\qquad \tilde\nu_J=2\tilde B(J+1)</div>
@@ -228,6 +264,7 @@
 <div class="eq" data-no-i18n>\Delta\nu=\frac h{4\pi^2 I}\quad\Rightarrow\quad I=\frac h{4\pi^2\Delta\nu}</div>
 <div class="eq" data-no-i18n>\begin{aligned}I&amp;=\frac{6.626\times10^{-34}}{4\pi^2(6.26\times10^{11})}\,\mathrm{kg\,m^2}\\&amp;=2.681\ldots\times10^{-47}\,\mathrm{kg\,m^2}\end{aligned}</div>
 <p>剛体回転子では I = μr²。μ で割り、長さなので正の平方根をとる。最後に 1 m = 10¹² pm を使う。</p>
+<div class="eq" data-no-i18n>I=\mu r^2\quad\Rightarrow\quad r^2=\frac I\mu</div>
 <div class="eq" data-no-i18n>\begin{aligned}r&amp;=\sqrt{\frac I\mu}\approx\sqrt{\frac{2.681\times10^{-47}}{1.627\times10^{-27}}}\,\mathrm m\\&amp;\approx1.284\times10^{-10}\,\mathrm m\approx128\,\mathrm{pm}\end{aligned}</div>
 <p class="takeaway">同じ分子でも、赤外吸収の波数からは結合の硬さが、回転スペクトルの線間隔からは結合長がわかる。</p>
 <p>水素の発光では電子の準位差を、分子の赤外吸収やマイクロ波吸収では振動や回転の準位差を調べた。どれも光子のエネルギー hν から、目に見えない準位の間隔を読み取っている。</p>

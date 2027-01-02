@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="/organic/chapter.css?v=a011a8e7faaa">
 <!-- chem:language -->
 <link rel="stylesheet" href="/assets/language.css?v=fe02da831ca4">
-<script defer src="/assets/language.js?v=2a77da57a4bb"></script>
+<script defer src="/assets/language.js?v=2f6cbd857278"></script>
 <link rel="stylesheet" href="/assets/layout.css?v=e4677ffabf81">
 <script defer src="/assets/layout.js?v=33cd07bc5fee"></script>
 <!-- /chem:language -->
@@ -29,7 +29,7 @@
 <script defer src="/physical/quantum/lesson.js?v=0651d31ce87a"></script>
 <link rel="stylesheet" href="/physical/quantum/lesson.css?v=efe904f8a44b">
 <link rel="stylesheet" href="/assets/formula-keys.css?v=3f62fe16cb15">
-<script defer src="/physical/quantum/formula-data.js?v=37aee8d03396"></script>
+<script defer src="/physical/quantum/formula-data.js?v=24937bd78d28"></script>
 <script defer src="/assets/formula-keys.js?v=7a1ef863c9e9"></script>
 </head>
 <body>
@@ -98,8 +98,9 @@
 <div class="eq" data-no-i18n>E_n=nh\nu,\quad n=0,1,2,\ldots</div>
 <p>この仮説で隣り合う値の差をとると、光として受け渡すエネルギーの最小単位がわかる。光速 c と波長 λ の関係は c = λν である。</p>
 <div class="eq" data-no-i18n>E_{n+1}-E_n=(n+1)h\nu-nh\nu=h\nu</div>
+<div class="eq" data-no-i18n>c=\lambda\nu\quad\Rightarrow\quad\nu=\frac c\lambda</div>
 <div class="result" data-formula="photon" data-symbols="photon h nu light lambda"><strong>光子 1 個のエネルギー</strong>
-<div class="eq" data-no-i18n>E=h\nu=\frac{hc}{\lambda}</div>
+<div class="eq" data-no-i18n>E=h\nu=h\left(\frac c\lambda\right)=\frac{hc}{\lambda}</div>
 </div>
 <h3>黒体放射の分布式</h3>
 
@@ -111,6 +112,7 @@
 </div>
 <p>長波長では指数の中身が小さい。分母を次のように近似すると、分子の hc が消え、λ のべきが一つ減る。</p>
 <div class="eq" data-no-i18n>e^{hc/(\lambda k_BT)}-1\simeq\frac{hc}{\lambda k_BT}</div>
+<div class="eq" data-no-i18n>\begin{aligned}u_\lambda&amp;\simeq\frac{8\pi hc}{\lambda^5}\frac{1}{hc/(\lambda k_BT)}\\&amp;=\frac{8\pi hc}{\lambda^5}\frac{\lambda k_BT}{hc}\end{aligned}</div>
 <div class="eq" data-no-i18n>u_\lambda^{\rm RJ}=\frac{8\pi k_BT}{\lambda^4}</div>
 
 <p>量子化の手がかりは、熱容量の温度変化や原子の発光にもある。黒体の光は広い波長範囲にわたる。では、冒頭で見た水素の光はどうだろう。</p>
@@ -153,6 +155,7 @@
 <circle cx="99.6327" cy="65.5251" r="3.5" class="purple" fill="currentColor"/>
 <circle cx="86.3594" cy="60.8069" r="3.5" class="purple" fill="currentColor"/></svg><figcaption>振動数を 1/n² に対して描くと点が直線上に並ぶ。右端が n = 3。大きな n ほど左端に近づく。</figcaption></figure>
 <p>点を結ぶ直線の切片は約 8.22 × 10¹⁴ Hz、傾きは切片の約 −4 倍だ。切片をくくると、測定値を次の式にまとめられる。</p>
+<div class="eq" data-no-i18n>\nu\simeq \nu_\infty-4\nu_\infty\frac1{n^2},\quad \nu_\infty\simeq8.22\times10^{14}\,\mathrm{Hz}</div>
 <div class="eq" data-no-i18n>\nu\simeq8.2202\times10^{14}\left(1-\frac{4}{n^2}\right)\mathrm{Hz}</div>
 <p>なぜ 1/n² なのか。光子 1 個のエネルギーは hν だから、線の振動数が決まる理由は、原子がどれだけのエネルギーを光とやり取りするかにある。まず光と電子の間でこの受け渡しを調べよう。</p>
 </section>
@@ -168,6 +171,8 @@
 <p>最も速い電子の速さを vₘₐₓ、電子の質量を mₑ として、光子のエネルギーを取り出す仕事と運動エネルギーに分ける。</p>
 <div class="eq" data-no-i18n>K_{\max}=\tfrac12m_e v_{\max}^2</div>
 <div class="eq" data-no-i18n>h\nu=\Phi+K_{\max},\qquad K_{\max}\ge 0</div>
+<p>電子がちょうど飛び出せる最小の振動数を ν₀ とする。余分な運動エネルギーがないので、上の式で Kₘₐₓ を 0 とおく。</p>
+<div class="eq" data-no-i18n>h\nu_0=\Phi+0\quad\Rightarrow\quad\nu_0=\frac{\Phi}{h}</div>
 <div class="result" data-formula="photoeffect" data-symbols="kmax h nu work threshold"><strong>光電子の最大運動エネルギー</strong>
 <div class="eq" data-no-i18n>K_{\max}=h\nu-\Phi,\qquad \nu\ge\nu_0=\frac\Phi h</div>
 </div>
@@ -213,7 +218,7 @@
 </div>
 <h3 id="wavelength">野球ボールと電子の波長</h3>
 <p>まず、質量 0.14 kg のボールが 40 m/s で飛ぶとき、運動量は 0.14 × 40 = 5.6 kg m/s になる。</p>
-<div class="eq" data-no-i18n>\lambda=\frac{6.626\times10^{-34}}{5.6}\simeq1.2\times10^{-34}\,\mathrm m</div>
+<div class="eq" data-no-i18n>\lambda=\frac{h}{mv}=\frac{6.626\times10^{-34}}{0.14\times40}\,\mathrm m\simeq1.2\times10^{-34}\,\mathrm m</div>
 <p>電子の質量は 9.109 × 10⁻³¹ kg、光速は 2.998 × 10⁸ m/s。光速の 1.00% なら v = 0.0100c = 2.998 × 10⁶ m/s になる。</p>
 <div class="eq" data-no-i18n>\begin{aligned}\lambda&amp;=\frac{6.626\times10^{-34}}{(9.109\times10^{-31})(2.998\times10^6)}\\&amp;\simeq 2.43\times10^{-10}\,\mathrm m=243\,\mathrm{pm}\end{aligned}</div>
 <p>電子の分母は運動量 2.73 × 10⁻²⁴ kg m/s である。h を運動量で割ると、単位も長さになる。</p>
@@ -241,20 +246,27 @@
 <p>ボーア模型で水素原子の軌道半径とエネルギーを求める。未知量は半径 rₙ と速さ v だ。まず円周に電子の波が n 波長分入るという条件から v を取り出す。</p>
 <div class="eq" data-no-i18n>m_evr_n=n\hbar\quad\Rightarrow\quad v=\frac{n\hbar}{m_er_n}</div>
 <p>クーロン引力が向心力を与える式にこの v を入れる。両辺に rₙ³ を掛けると、左辺にだけ半径が残る。</p>
-<div class="eq" data-no-i18n>\begin{aligned}\frac{e^2}{4\pi\varepsilon_0r_n^2}&amp;=\frac{m_ev^2}{r_n}=\frac{n^2\hbar^2}{m_er_n^3}\\\frac{e^2r_n}{4\pi\varepsilon_0}&amp;=\frac{n^2\hbar^2}{m_e}\end{aligned}</div>
+<div class="eq" data-no-i18n>\begin{aligned}\frac{e^2}{4\pi\varepsilon_0r_n^2}&amp;=\frac{m_e}{r_n}v^2\\&amp;=\frac{m_e}{r_n}\left(\frac{n\hbar}{m_er_n}\right)^2\\&amp;=\frac{n^2\hbar^2}{m_er_n^3}\end{aligned}</div>
+<div class="eq" data-no-i18n>\frac{e^2r_n}{4\pi\varepsilon_0}=\frac{n^2\hbar^2}{m_e}</div>
 <div class="result" data-formula="bohr-radius" data-symbols="rn principal pi eps hb me charge bohrA"><strong>許される軌道半径</strong>
 <div class="eq" data-no-i18n>r_n=\frac{4\pi\varepsilon_0\hbar^2}{m_e e^2}n^2=a_0 n^2</div>
 </div><p>最小の軌道 n = 1 の半径をボーア半径 a₀ と呼ぶ。ε₀、ℏ、mₑ、e を SI 単位で代入する。</p>
 <div class="eq" data-no-i18n>\begin{aligned}a_0&amp;=\frac{4\pi(8.854\times10^{-12})(1.05457\times10^{-34})^2}{(9.109\times10^{-31})(1.6022\times10^{-19})^2}\\&amp;\simeq5.29\times10^{-11}\,\mathrm m=52.9\,\mathrm{pm}\end{aligned}</div>
 <div class="eq" data-no-i18n>r_n=n^2a_0</div>
 
-<p>先ほどの力の式に rₙ/2 を掛けると、運動エネルギーを半径だけで表せる。</p>
-<div class="eq" data-no-i18n>\frac12m_ev^2=\frac{n^2\hbar^2}{2m_er_n^2}=\frac{e^2}{8\pi\varepsilon_0r_n}</div>
+<p>次は光のエネルギーを求める準備として、各軌道の全エネルギーを求める。運動エネルギー K と位置エネルギー U を同じ半径で表そう。向心力の式の両辺に rₙ/2 を掛けると、右辺が K になる。</p>
+<div class="eq" data-no-i18n>\frac{e^2}{4\pi\varepsilon_0r_n^2}\cdot\frac{r_n}{2}=\frac{m_ev^2}{r_n}\cdot\frac{r_n}{2}</div>
+<div class="eq" data-no-i18n>K=\frac12m_ev^2=\frac{e^2}{8\pi\varepsilon_0r_n}</div>
+<p>同じ K に先ほどの v を直接入れてもよい。</p>
+<div class="eq" data-no-i18n>K=\frac{m_e}{2}\left(\frac{n\hbar}{m_er_n}\right)^2=\frac{n^2\hbar^2}{2m_er_n^2}</div>
 <p>位置エネルギーのゼロは、電子と陽子が無限に離れたところにとる。引力で近づくとエネルギーが下がるので、クーロンの位置エネルギーには負号がつく。</p>
+<p>逆に、電子を遠くまで引き離すには外からエネルギーを与える。無限遠で U = 0 まで上がるので、出発点での U は負になる。</p>
 <div class="eq" data-no-i18n>U(r_n)=-\frac{e^2}{4\pi\varepsilon_0r_n},\qquad E_n=K+U(r_n)</div>
 <div class="eq" data-no-i18n>\begin{aligned}E_n&amp;=\frac12m_ev^2-\frac{e^2}{4\pi\varepsilon_0 r_n}\\&amp;=\frac{e^2}{8\pi\varepsilon_0 r_n}-\frac{2e^2}{8\pi\varepsilon_0 r_n}\\&amp;=-\frac{e^2}{8\pi\varepsilon_0 r_n}\end{aligned}</div>
 <p>ここに rₙ を代入し、ℏ = h/(2π) を使う。半径が n² に比例するので、エネルギーの大きさは 1/n² に比例する。</p>
+<div class="eq" data-no-i18n>\frac1{r_n}=\frac{m_e e^2}{4\pi\varepsilon_0\hbar^2 n^2}</div>
 <div class="eq" data-no-i18n>E_n=-\frac{e^2}{8\pi\varepsilon_0}\cdot\frac{m_e e^2}{4\pi\varepsilon_0\hbar^2 n^2}</div>
+<div class="eq" data-no-i18n>\begin{aligned}E_n&amp;=-\frac{m_e e^4}{32\pi^2\varepsilon_0^2 n^2}\frac1{\hbar^2}\\&amp;=-\frac{m_e e^4}{32\pi^2\varepsilon_0^2 n^2}\left(\frac{2\pi}{h}\right)^2\end{aligned}</div>
 <div class="result" data-formula="hydrogen-level" data-symbols="enH principal me charge eps h"><strong>水素原子のエネルギー準位</strong>
 <div class="eq" data-no-i18n>E_n=-\frac{m_e e^4}{8\varepsilon_0^2h^2n^2}</div>
 </div>
@@ -268,7 +280,7 @@
 <div class="eq" data-no-i18n>\tilde\nu=\frac1\lambda=\frac{E_{n_2}-E_{n_1}}{hc}</div>
 <p>先ほどのエネルギーを Eₙ = −C/n² と書き、正の係数を C にまとめる。上の準位から下の準位を引くと、二つの負号によって括弧内の順序が入れ替わる。</p>
 <div class="eq" data-no-i18n>C=\frac{m_e e^4}{8\varepsilon_0^2h^2}</div>
-<div class="eq" data-no-i18n>-\frac{1}{n_2^2}-\left(-\frac{1}{n_1^2}\right)=\frac{1}{n_1^2}-\frac{1}{n_2^2}</div>
+<div class="eq" data-no-i18n>\begin{aligned}E_{n_2}-E_{n_1}&amp;=-\frac{C}{n_2^2}-\left(-\frac{C}{n_1^2}\right)\\&amp;=C\left(\frac1{n_1^2}-\frac1{n_2^2}\right)\end{aligned}</div>
 <div class="eq" data-no-i18n>\frac{E_{n_2}-E_{n_1}}{hc}=\frac C{hc}\left(\frac1{n_1^2}-\frac1{n_2^2}\right)</div>
 <p>陽子を固定した模型では、共通の係数は C/(hc) となる。実際の水素では陽子もわずかに動くため、以下の計算にはその効果を含む水素のリュードベリ定数を使う。</p>
 <div class="result" data-formula="rydberg" data-symbols="wv ryd levels gap enH h nu light lambda"><strong>リュードベリの式</strong>
@@ -276,6 +288,7 @@
 <div class="eq" data-no-i18n>n_2=n_1+1,n_1+2,\ldots</div>
 </div>
 <p>最初のバルマー系列では n₁ = 2、n₂ = n だ。両辺に c を掛けて振動数に戻し、1/4 をくくると、実験で見た直線と同じ形になる。</p>
+<div class="eq" data-no-i18n>\nu=c\tilde\nu,\qquad\tilde\nu=\tilde R_{\rm H}\left(\frac{1}{2^2}-\frac1{n^2}\right)</div>
 <div class="eq" data-no-i18n>\nu=c\tilde R_{\rm H}\left(\frac14-\frac1{n^2}\right)=\frac{c\tilde R_{\rm H}}4\left(1-\frac4{n^2}\right)</div>
 <p>実験で線に付けた番号 n は上の準位の番号で、4 は下の準位の 2² から来る。最初の赤い線は n = 3 から 2 への遷移だ。</p>
 <figure class="science"><svg viewBox="0 0 400 270" aria-hidden="true">
@@ -314,17 +327,20 @@
 <section id="uncertainty">
 <h2>ハイゼンベルグの不確定性原理</h2>
 <p>電子の位置を光で見分けるには、見たい範囲 Δx と同程度か、それより短い波長が必要だ。波長を半分にすると、光子の運動量 h/λ は 2 倍になる。散乱の際にその一部が電子に渡り、電子の運動量が変わる。</p>
+<div class="eq" data-no-i18n>p_{\rm photon}=\frac h\lambda,\qquad\frac{h}{\lambda/2}=2\frac h\lambda</div>
 <p>これは測定が電子に与える影響だ。さらに、同じ状態の電子を何度も用意し、位置と運動量を別々に測っても、両方の分布を同時にいくらでも狭くすることはできない。</p>
-<p>位置と運動量の広がりの積には下限がある。これが不確定性原理である。</p>
+<p>ここで知りたいのは、位置の分布を狭めたときに運動量の分布がどこまで狭くなれるかだ。二つの広がりの積に下限を与えるのが不確定性原理である。後で箱の中の粒子について両方の広がりを計算し、この下限と比べる。</p>
 <div class="result" data-formula="uncertainty" data-symbols="distX distP h pi hb"><strong>位置と運動量の不確定性原理</strong>
 <div class="eq" data-no-i18n>\Delta x\,\Delta p_x\ge\frac h{4\pi}=\frac{\hbar}{2}</div>
 </div>
 <p>ボーアの量子条件で使った ℏ = h/(2π) を代入すると、下限 h/(4π) は ℏ/2 になる。</p>
+<div class="eq" data-no-i18n>\frac h{4\pi}=\frac12\frac h{2\pi}=\frac{\hbar}2</div>
 <p>Δx と Δpₓ は、同じ状態を何度も用意して位置と運動量を別々に測ったときの標準偏差である。装置が理想的でもこの下限は残る。光子の例だけから係数 1/(4π) が決まるわけではない。</p>
 <p>軌道上の位置も運動量も厳密に決まっていれば、二つの広がりはともにゼロになる。積が正の下限をもつ以上、そのような軌道は描けない。では、なぜ日常の物体ではこの制約を意識せずに済むのだろう。</p>
 <h3 class="application" id="bullet">応用｜弾丸の位置の不確かさ</h3><p>質量 1.0 g の弾丸の速さの不確かさを 1 μm/s とする。h = 6.626 × 10⁻³⁴ J s を用い、位置の不確かさの下限を m で有効数字 1 桁まで求める。</p>
 <p>不確定性原理で位置と対になるのは運動量だ。まず弾丸の進む向きを x 軸とし、質量が一定なので、速さの不確かさに質量を掛ける。</p>
 <div class="eq" data-no-i18n>m=1.0\times10^{-3}\,\mathrm{kg},\quad\Delta v=10^{-6}\,\mathrm{m/s}</div>
+<div class="eq" data-no-i18n>p_x=mv_x\quad\Rightarrow\quad\Delta p_x=m\Delta v</div>
 <div class="eq" data-no-i18n>\begin{aligned}\Delta p_x&amp;=m\Delta v\\&amp;=(1.0\times10^{-3})(10^{-6})\,\mathrm{kg\,m/s}\\&amp;=1.0\times10^{-9}\,\mathrm{kg\,m/s}\end{aligned}</div>
 <p>不等式の両辺を Δpₓ で割ると、右辺が位置の不確かさの下限になる。</p>
 <div class="eq" data-no-i18n>\Delta x\,\Delta p_x\geq\frac h{4\pi}\quad\Rightarrow\quad\Delta x\geq\frac{h}{4\pi\Delta p_x}</div>
@@ -336,22 +352,29 @@
 <h2>波動関数と確率</h2>
 <p>一つの軌道を追う代わりに、同じ状態から出発して電子の位置を何度も測る。どの場所で何回見つかるかを予測するには、位置ごとの確率の分布が必要だ。</p>
 <p>波動関数 ψ は状態を表す。ボルンの解釈では、位置の確率密度は ψ とその複素共役の積である。粒子がどこかにある確率を 1 にする操作を規格化という。</p>
+<p>ここで a と b は実部と虚部、i は二乗すると −1 になる虚数単位である。</p>
 <p>星印は複素共役を表す。ψ が複素数でも、共役を掛ければ実数で 0 以上になる。確率密度の曲線の下で、全領域の面積が 1 になるようにする。</p>
+<div class="eq" data-no-i18n>\psi=a+ib\quad\Rightarrow\quad\psi^*=a-ib</div>
+<div class="eq" data-no-i18n>\psi^*\psi=(a-ib)(a+ib)=a^2+b^2\ge0</div>
 <div class="result" data-formula="normalization" data-symbols="rho x wave star whole dx infty"><strong>確率密度と規格化</strong>
 <div class="eq" data-no-i18n>\rho(x)=\psi^*(x)\psi(x)=|\psi(x)|^2</div>
 <div class="eq" data-no-i18n>\int_{-\infty}^{\infty}\rho(x)\,dx=1</div>
 </div>
 <p>幅 dx の小さな区間に粒子を見いだす確率は、密度に幅を掛けた ρ(x) dx である。離散的な値 fᵢ の確率 pᵢ に相当するのが、この小さな面積だ。</p>
-<p>観測値をその確率で重み付けして足すと期待値になる。連続的な位置では、和を積分に置き換える。</p>
-<div class="eq" data-no-i18n>\langle f\rangle=\sum_i f_i p_i,\qquad\langle x\rangle=\int x\rho(x)\,dx</div>
+<p>測定値の平均を予測するには、各値 fᵢ にその値が出る確率 pᵢ を掛けて足す。この重み付き平均が期待値である。</p>
+<p>測定を繰り返したときの平均位置を求めたい。位置 xᵢ の近くに幅 Δx の小区間をとる。そこに入る確率が pᵢ なら、平均への寄与は xᵢpᵢ だ。ここでの Δx は区間の幅を表す。</p>
+<div class="eq" data-no-i18n>\langle f\rangle=\sum_i f_i p_i,\qquad p_i\simeq\rho(x_i)\,\Delta x</div>
+<div class="eq" data-no-i18n>\langle x\rangle\simeq\sum_i x_i p_i\simeq\sum_i x_i\rho(x_i)\,\Delta x</div>
+<p>区間を限りなく細かくすると和が積分になる。x を掛けなければ確率の合計、掛ければ位置の平均だ。</p>
+<div class="eq" data-no-i18n>\int\rho(x)\,dx=1,\qquad\langle x\rangle=\int x\rho(x)\,dx</div>
 <p>電子の位置に戻る前に、数えられる出目を使って、1 回の実験で得る平均と期待値の違いを確かめよう。</p>
 <h3 class="application" id="dice">応用｜N 個のサイコロの平均</h3>
 <p>公平なサイコロを N 個同時に 1 回投げる。j 番目の出目を fⱼ とすると、この回の平均は出目の合計を N で割った値だ。</p>
 <div class="eq" data-no-i18n>\bar f=\frac1N\sum_{j=1}^N f_j</div>
 <p>では、同じ実験を繰り返し、各回の平均をさらに平均すると、どの値に近づくか。まず 1 個のサイコロで、各出目に確率 1/6 を掛けて足す。</p>
-<div class="eq" data-no-i18n>\langle f_j\rangle=\frac{1+2+3+4+5+6}{6}=\frac72</div>
+<div class="eq" data-no-i18n>\langle f_j\rangle=\sum_{i=1}^6 i\cdot\frac16=\frac{1+2+3+4+5+6}{6}=\frac72</div>
 <p>和の期待値は各項の期待値の和になる。どのサイコロも期待値は同じなので、7/2 が N 個並ぶ。</p>
-<div class="eq" data-no-i18n>\begin{aligned}\langle\bar f\rangle&amp;=\frac1N\sum_{j=1}^N\langle f_j\rangle\\&amp;=\frac1N\cdot N\cdot\frac72=3.5\end{aligned}</div>
+<div class="eq" data-no-i18n>\begin{aligned}\langle\bar f\rangle&amp;=\left\langle\frac1N\sum_{j=1}^{N} f_j\right\rangle\\&amp;=\frac1N\sum_{j=1}^{N}\langle f_j\rangle\\&amp;=\frac1N\cdot N\cdot\frac72=3.5\end{aligned}</div>
 <p>独立なサイコロを一度に非常に多く投げれば、例えば N が 10²⁴ 程度なら、たった 1 回でも平均はほぼ 3.5 になる。</p>
 <p class="takeaway">一度の平均は必ずしも 3.5 にならない。電子の位置も、測定ごとの値と多くの測定から得る期待値を区別する。</p>
 </section>
@@ -364,11 +387,15 @@
 <path class="muted" stroke-width="1.4" d="M38 52H365"/><path class="green" stroke-width="2" d="M40,52.00 42,50.74 44,49.49 46,48.24 48,46.99 50,45.76 52,44.53 54,43.31 56,42.11 58,40.92 60,39.75 62,38.60 64,37.47 66,36.36 68,35.28 70,34.22 72,33.19 74,32.19 76,31.22 78,30.28 80,29.37 82,28.50 84,27.67 86,26.87 88,26.11 90,25.39 92,24.72 94,24.08 96,23.49 98,22.94 100,22.44 102,21.98 104,21.57 106,21.20 108,20.88 110,20.61 112,20.39 114,20.22 116,20.10 118,20.02 120,20.00 122,20.02 124,20.10 126,20.22 128,20.39 130,20.61 132,20.88 134,21.20 136,21.57 138,21.98 140,22.44 142,22.94 144,23.49 146,24.08 148,24.72 150,25.39 152,26.11 154,26.87 156,27.67 158,28.50 160,29.37 162,30.28 164,31.22 166,32.19 168,33.19 170,34.22 172,35.28 174,36.36 176,37.47 178,38.60 180,39.75 182,40.92 184,42.11 186,43.31 188,44.53 190,45.76 192,46.99 194,48.24 196,49.49 198,50.74 200,52.00 202,53.26 204,54.51 206,55.76 208,57.01 210,58.24 212,59.47 214,60.69 216,61.89 218,63.08 220,64.25 222,65.40 224,66.53 226,67.64 228,68.72 230,69.78 232,70.81 234,71.81 236,72.78 238,73.72 240,74.63 242,75.50 244,76.33 246,77.13 248,77.89 250,78.61 252,79.28 254,79.92 256,80.51 258,81.06 260,81.56 262,82.02 264,82.43 266,82.80 268,83.12 270,83.39 272,83.61 274,83.78 276,83.90 278,83.98 280,84.00 282,83.98 284,83.90 286,83.78 288,83.61 290,83.39 292,83.12 294,82.80 296,82.43 298,82.02 300,81.56 302,81.06 304,80.51 306,79.92 308,79.28 310,78.61 312,77.89 314,77.13 316,76.33 318,75.50 320,74.63 322,73.72 324,72.78 326,71.81 328,70.81 330,69.78 332,68.72 334,67.64 336,66.53 338,65.40 340,64.25 342,63.08 344,61.89 346,60.69 348,59.47 350,58.24 352,57.01 354,55.76 356,54.51 358,53.26 360,52.00"/><path class="purple" stroke-width="2" d="M40,80.52 42,79.93 44,79.29 46,78.61 48,77.90 50,77.14 52,76.34 54,75.51 56,74.64 58,73.73 60,72.79 62,71.82 64,70.82 66,69.79 68,68.73 70,67.65 72,66.54 74,65.41 76,64.26 78,63.09 80,61.90 82,60.70 84,59.48 86,58.26 88,57.02 90,55.78 92,54.52 94,53.27 96,52.01 98,50.76 100,49.50 102,48.25 104,47.01 106,45.77 108,44.54 110,43.33 112,42.12 114,40.94 116,39.77 118,38.62 120,37.48 122,36.38 124,35.29 126,34.23 128,33.20 130,32.20 132,31.23 134,30.29 136,29.38 138,28.51 140,27.68 142,26.88 144,26.12 146,25.40 148,24.72 150,24.09 152,23.49 154,22.95 156,22.44 158,21.98 160,21.57 162,21.21 164,20.89 166,20.62 168,20.40 170,20.22 172,20.10 174,20.03 176,20.00 178,20.02 180,20.10 182,20.22 184,20.39 186,20.61 188,20.88 190,21.20 192,21.56 194,21.97 196,22.43 198,22.93 200,23.48 202,24.07 204,24.71 206,25.39 208,26.10 210,26.86 212,27.66 214,28.49 216,29.36 218,30.27 220,31.21 222,32.18 224,33.18 226,34.21 228,35.27 230,36.35 232,37.46 234,38.59 236,39.74 238,40.91 240,42.10 242,43.30 244,44.52 246,45.74 248,46.98 250,48.22 252,49.48 254,50.73 256,51.99 258,53.24 260,54.50 262,55.75 264,56.99 266,58.23 268,59.46 270,60.67 272,61.88 274,63.06 276,64.23 278,65.38 280,66.52 282,67.62 284,68.71 286,69.77 288,70.80 290,71.80 292,72.77 294,73.71 296,74.62 298,75.49 300,76.32 302,77.12 304,77.88 306,78.60 308,79.28 310,79.91 312,80.51 314,81.05 316,81.56 318,82.02 320,82.43 322,82.79 324,83.11 326,83.38 328,83.60 330,83.78 332,83.90 334,83.97 336,84.00 338,83.98 340,83.90 342,83.78 344,83.61 346,83.39 348,83.12 350,82.80 352,82.44 354,82.03 356,81.57 358,81.07 360,80.52" stroke-dasharray="5 4"/><path class="muted" stroke-width="1.4" d="M38 153H365"/><path class="green" stroke-width="2" d="M40,153.00 42,151.74 44,150.49 46,149.24 48,147.99 50,146.76 52,145.53 54,144.31 56,143.11 58,141.92 60,140.75 62,139.60 64,138.47 66,137.36 68,136.28 70,135.22 72,134.19 74,133.19 76,132.22 78,131.28 80,130.37 82,129.50 84,128.67 86,127.87 88,127.11 90,126.39 92,125.72 94,125.08 96,124.49 98,123.94 100,123.44 102,122.98 104,122.57 106,122.20 108,121.88 110,121.61 112,121.39 114,121.22 116,121.10 118,121.02 120,121.00 122,121.02 124,121.10 126,121.22 128,121.39 130,121.61 132,121.88 134,122.20 136,122.57 138,122.98 140,123.44 142,123.94 144,124.49 146,125.08 148,125.72 150,126.39 152,127.11 154,127.87 156,128.67 158,129.50 160,130.37 162,131.28 164,132.22 166,133.19 168,134.19 170,135.22 172,136.28 174,137.36 176,138.47 178,139.60 180,140.75 182,141.92 184,143.11 186,144.31 188,145.53 190,146.76 192,147.99 194,149.24 196,150.49 198,151.74 200,153.00 202,154.26 204,155.51 206,156.76 208,158.01 210,159.24 212,160.47 214,161.69 216,162.89 218,164.08 220,165.25 222,166.40 224,167.53 226,168.64 228,169.72 230,170.78 232,171.81 234,172.81 236,173.78 238,174.72 240,175.63 242,176.50 244,177.33 246,178.13 248,178.89 250,179.61 252,180.28 254,180.92 256,181.51 258,182.06 260,182.56 262,183.02 264,183.43 266,183.80 268,184.12 270,184.39 272,184.61 274,184.78 276,184.90 278,184.98 280,185.00 282,184.98 284,184.90 286,184.78 288,184.61 290,184.39 292,184.12 294,183.80 296,183.43 298,183.02 300,182.56 302,182.06 304,181.51 306,180.92 308,180.28 310,179.61 312,178.89 314,178.13 316,177.33 318,176.50 320,175.63 322,174.72 324,173.78 326,172.81 328,171.81 330,170.78 332,169.72 334,168.64 336,167.53 338,166.40 340,165.25 342,164.08 344,162.89 346,161.69 348,160.47 350,159.24 352,158.01 354,156.76 356,155.51 358,154.26 360,153.00"/><path class="purple" stroke-width="2" d="M40,153.00 42,153.69 44,154.38 46,155.07 48,155.75 50,156.43 52,157.11 54,157.78 56,158.44 58,159.09 60,159.74 62,160.37 64,160.99 66,161.60 68,162.20 70,162.78 72,163.35 74,163.90 76,164.43 78,164.95 80,165.45 82,165.92 84,166.38 86,166.82 88,167.24 90,167.63 92,168.01 94,168.36 96,168.68 98,168.98 100,169.26 102,169.51 104,169.74 106,169.94 108,170.11 110,170.26 112,170.38 114,170.48 116,170.55 118,170.59 120,170.60 122,170.59 124,170.55 126,170.48 128,170.38 130,170.26 132,170.11 134,169.94 136,169.74 138,169.51 140,169.26 142,168.98 144,168.68 146,168.36 148,168.01 150,167.63 152,167.24 154,166.82 156,166.38 158,165.92 160,165.45 162,164.95 164,164.43 166,163.90 168,163.35 170,162.78 172,162.20 174,161.60 176,160.99 178,160.37 180,159.74 182,159.09 184,158.44 186,157.78 188,157.11 190,156.43 192,155.75 194,155.07 196,154.38 198,153.69 200,153.00 202,152.31 204,151.62 206,150.93 208,150.25 210,149.57 212,148.89 214,148.22 216,147.56 218,146.91 220,146.26 222,145.63 224,145.01 226,144.40 228,143.80 230,143.22 232,142.65 234,142.10 236,141.57 238,141.05 240,140.55 242,140.08 244,139.62 246,139.18 248,138.76 250,138.37 252,137.99 254,137.64 256,137.32 258,137.02 260,136.74 262,136.49 264,136.26 266,136.06 268,135.89 270,135.74 272,135.62 274,135.52 276,135.45 278,135.41 280,135.40 282,135.41 284,135.45 286,135.52 288,135.62 290,135.74 292,135.89 294,136.06 296,136.26 298,136.49 300,136.74 302,137.02 304,137.32 306,137.64 308,137.99 310,138.37 312,138.76 314,139.18 316,139.62 318,140.08 320,140.55 322,141.05 324,141.57 326,142.10 328,142.65 330,143.22 332,143.80 334,144.40 336,145.01 338,145.63 340,146.26 342,146.91 344,147.56 346,148.22 348,148.89 350,149.57 352,150.25 354,150.93 356,151.62 358,152.31 360,153.00" stroke-dasharray="5 4"/><circle cx="40" cy="153" r="4" class="red" fill="currentColor"/><circle cx="200" cy="153" r="4" class="red" fill="currentColor"/><circle cx="360" cy="153" r="4" class="red" fill="currentColor"/><path class="purple" stroke-width="2" d="M130 9L186 9M186 9l-6.14 3.36M186 9l-6.14 -3.36"/><text x="201" y="12" class="green" font-size="15">x</text><text x="21" y="56" class="green" font-size="15">A</text><text x="21" y="158" class="green" font-size="15">B</text>
 </svg><figcaption>実線から破線までの変化。進行波 A は山が右へ移る。定在波 B は振幅が変わっても赤い節の位置は動かない。</figcaption></figure>
 <h3>両端を固定した弦の基準モード</h3>
-<p>長さ a の弦を速さ cₛ で伝わる波について、両端を節にできる波長を探す。波動方程式の添字 xx と tt は位置と時間での二階微分を表す。変位 u を位置の関数 X と時間の関数 T の積とおく。</p>
+<p>長さ a の弦で両端を動かさずに振動できる波長を探す。位置 x での弦の変位を u(x,t) とする。時刻 t を止めて見ると空間の二階微分は弦の曲がり方を、場所を固定すると時間の二階微分はその点の加速度を表す。</p>
+<p>この二つを結ぶのが波動方程式で、cₛ は波の伝わる速さだ。節の位置が動かない定在波では、形 X(x) に時間とともに変わる倍率 T(t) を掛けてみよう。</p>
 <div class="eq" data-no-i18n>u_{xx}=\frac{u_{tt}}{c_s^2},\quad u=X(x)T(t)</div>
-<div class="eq" data-no-i18n>X^{\prime\prime}T=XT^{\prime\prime}/c_s^2</div>
-<p>XT で割ると左辺は x、右辺は t だけで決まる。両辺がいつも等しいなら、どちらも同じ定数 K である。両端で X がゼロになる条件から K の符号を選ぶ。</p>
+<div class="eq" data-no-i18n>\begin{aligned}u_{xx}&amp;=\frac{\partial^2(XT)}{\partial x^2}=X^{\prime\prime}T\\u_{tt}&amp;=\frac{\partial^2(XT)}{\partial t^2}=XT^{\prime\prime}\end{aligned}</div>
+<div class="eq" data-no-i18n>X^{\prime\prime}T=\frac{XT^{\prime\prime}}{c_s^2}</div>
+<p>XT が 0 でないところで両辺を XT で割る。時刻を固定して x を変えても右辺の値は変わらない。左辺も同じ値でなければならないので、x にも t にもよらない定数 K とおける。</p>
 <div class="eq" data-no-i18n>\frac{X^{\prime\prime}}X=\frac{T^{\prime\prime}}{c_s^2 T}=K</div>
+<div class="eq" data-no-i18n>X^{\prime\prime}=KX,\qquad T^{\prime\prime}=c_s^2KT</div>
+<p>まず空間の式を解く。両端で X が 0 になり、途中で振動できるのは K がどの符号のときだろうか。</p>
 <table class="model-map qdata "><thead><tr><th scope="col">K</th><th scope="col">X(x)</th><th scope="col">両端を固定</th></tr></thead><tbody>
 <tr><th scope="row">0</th><td>Ax + B</td><td>零解のみ</td></tr>
 <tr><th scope="row">&gt; 0</th><td>Aeᵏˣ + Be⁻ᵏˣ</td><td>零解のみ</td></tr>
@@ -376,15 +403,23 @@
 </tbody></table>
 <p>A、B は定数で、k は K の絶対値の平方根。振動が残る最後の場合を K = −k² と書く。</p>
 <p>X は二階微分すると −k² 倍になる。正弦と余弦のうち、左端でゼロになる正弦だけが残る。右端でもゼロなら ka は π の整数倍だ。</p>
-<div class="eq" data-no-i18n>X(0)=X(a)=0,\qquad k=\frac{n\pi}a</div>
+<div class="eq" data-no-i18n>X(x)=A\sin kx+B\cos kx</div>
+<div class="eq" data-no-i18n>X(0)=A\cdot0+B\cdot1=0\Rightarrow B=0</div>
+<div class="eq" data-no-i18n>X(a)=A\sin ka=0,\quad A\ne0</div>
+<div class="eq" data-no-i18n>ka=n\pi\quad\Rightarrow\quad k=\frac{n\pi}a</div>
 <p>正弦波は 1 波長で位相が 2π 進むので kλ = 2π。したがって長さ a の弦には半波長が n 個入る。円軌道では 1 周に波長が整数個入ったが、弦では両端を節にすればよい。</p>
-<div class="eq" data-no-i18n>\lambda_n=\frac{2\pi}{k}=\frac{2a}{n},\qquad n=1,2,\ldots</div>
-<p>時間の方は T″ = −(cₛk)²T となる。振幅を Aₙ、初期位相を δₙ として二つの解を掛け合わせる。</p>
+<div class="eq" data-no-i18n>\lambda_n=\frac{2\pi}{k}=\frac{2\pi}{n\pi/a}=\frac{2a}{n},\quad n=1,2,\ldots</div>
+<p>次に同じ K を時間の式に戻し、各波形がどの速さで振動するかを求める。</p>
+<div class="eq" data-no-i18n>T^{\prime\prime}=c_s^2(-k^2)T=-(c_sk)^2T</div>
+<div class="eq" data-no-i18n>\frac{d^2}{dt^2}\cos(c_skt+\delta_n)=-(c_sk)^2\cos(c_skt+\delta_n)</div>
+<p>時間の余弦は、時刻ごとに弦の形を何倍するかを表す。Aₙ は振幅、δₙ は時刻 0 での振動の位相だ。空間の解と時間の解を掛け合わせる。</p>
 <div class="result" data-formula="string-displacement" data-symbols="stringU amp mode angular x stringSpeed time"><strong>弦の変位</strong>
 <div class="eq" data-no-i18n>u_n=A_n\sin(kx)\cos(c_skt+\delta_n)</div>
 </div>
+<p>時間の余弦の係数 cₛk が角振動数 2πνₙ に当たる。ここに両端の条件で決まった k を戻す。</p>
+<div class="eq" data-no-i18n>c_sk=2\pi\nu_n\quad\Rightarrow\quad\nu_n=\frac{c_s}{2\pi}\cdot\frac{n\pi}{a}=\frac{nc_s}{2a}</div>
 <p>この一つ一つが基準モードで、弦の内部の節は n − 1 個。一般の振動は各モードの和で表せる。</p>
-<div class="eq" data-no-i18n>\nu_n=\frac{c_s k}{2\pi}=\frac{nc_s}{2a}</div>
+
 <div class="eq" data-no-i18n>u(x,t)=\sum_{n=1}^\infty u_n(x,t)</div>
 
 <figure class="science"><svg viewBox="0 0 400 188" aria-hidden="true">
@@ -420,9 +455,11 @@
 <div class="result" data-formula="observable" data-symbols="op wave eig mean star integral dx"><strong>固有値方程式と期待値</strong>
 <div class="eq" data-no-i18n>\hat A\psi=\alpha\psi</div>
 <div class="eq" data-no-i18n>\langle A\rangle=\int\psi^*(\hat A\psi)\,dx</div>
+<p>括弧の中を先に計算する。固有関数なら、そこを αψ に置き換えるだけで平均が α に戻る。</p>
+<div class="eq" data-no-i18n>\begin{aligned}\langle A\rangle&amp;=\int\psi^*(\alpha\psi)\,dx\\&amp;=\alpha\underbrace{\int|\psi|^2\,dx}_{1}=\alpha\end{aligned}</div>
 </div>
 <p>位置で確かめよう。位置演算子は x を掛けるだけなので、先ほどの確率密度を使った平均に戻る。</p>
-<div class="eq" data-no-i18n>\langle x\rangle=\int\psi^*(x\psi)\,dx=\int x\rho(x)\,dx</div>
+<div class="eq" data-no-i18n>\begin{aligned}\langle x\rangle&amp;=\int\psi^*(\hat x\psi)\,dx\\&amp;=\int\psi^*(x\psi)\,dx=\int x\rho(x)\,dx\end{aligned}</div>
 <h3>線形演算子の性質</h3>
 <p>重ね合わせた波に作用させても、各波に作用させてから足しても同じ結果なら線形である。微分は線形だが、関数の二乗には交差項が現れる。</p>
 <div class="eq" data-no-i18n>\hat A(cf+dg)=c\hat Af+d\hat Ag</div>
@@ -430,6 +467,7 @@
 
 <p>次は運動量だ。波長が短いほど波は位置とともに速く変化し、運動量の大きさも増す。そこで、位置表示では運動量を次の微分演算子で表す。i は虚数単位である。係数 −iℏ の意味は平面波で確かめる。</p>
 <div class="eq" data-no-i18n>\hat x\psi=x\psi,\qquad\hat p_q=-i\hbar\frac{\partial}{\partial q}</div>
+<div class="eq" data-no-i18n>\hat p_x\psi=-i\hbar\frac{\partial\psi}{\partial x}</div>
 <p>q は x、y、z のうち一つの座標を表す。偏微分ではその座標だけを変え、残りを固定する。</p>
 <p>まず気体で「何を固定するか」を確かめてから、同じ微分の手順を電子の波に使おう。</p>
 <h3 class="application" id="gas">応用｜理想気体の圧力と体積</h3>
@@ -439,7 +477,7 @@
 <div class="eq" data-no-i18n>\begin{aligned}\left(\frac{\partial p}{\partial V}\right)_{n,T}&amp;=nRT\,\frac{d}{dV}(V^{-1})\\&amp;=nRT\,(-1)V^{-2}\\&amp;=-\frac{nRT}{V^2}\end{aligned}</div>
 <p>最後に nRT を pV に戻し、V を一つ約分する。</p>
 <div class="result" data-formula="pressure" data-symbols="partial pressure volume amount temp R"><strong>一定温度での圧力の変化率</strong>
-<div class="eq" data-no-i18n>\left(\frac{\partial p}{\partial V}\right)_{n,T}=-\frac{nRT}{V^2}=-\frac pV</div>
+<div class="eq" data-no-i18n>\left(\frac{\partial p}{\partial V}\right)_{n,T}=-\frac{nRT}{V^2}=-\frac{pV}{V^2}=-\frac pV</div>
 </div>
 <p class="takeaway">負の符号は、体積を増やすと圧力が下がることを示す。次の波の計算でも、まず変化させる変数を一つに絞る。</p>
 <h3 id="exponential">微分しても形の変わらない関数</h3>
@@ -452,6 +490,7 @@
 <p>ある時刻に x 方向へ 1 波長進むと、位相は 2π 変わる。単位長さあたりの位相の変化を角波数 k と呼ぶ。原点の位相を 0 とすると、位置 x では次のようになる。</p>
 <div class="eq" data-no-i18n>k=\frac{2\pi}{\lambda},\qquad kx=2\pi\frac{x}{\lambda}</div>
 <p>オイラーの公式にこの位相を入れると、実部と虚部に見慣れた余弦波と正弦波が現れる。i は虚数単位である。</p>
+<div class="eq" data-no-i18n>e^{i\theta}=\cos\theta+i\sin\theta,\quad\theta=kx</div>
 <div class="eq" data-no-i18n>e^{ikx}=\cos(kx)+i\sin(kx)</div>
 <div class="eq" data-no-i18n>\psi(x)=e^{ikx},\qquad \hat p_x=-i\hbar\frac{\partial}{\partial x}</div>
 <p>さきほどの指数関数で a = ik とすれば、x で 1 回微分すると ik が前に出る。</p>
@@ -469,15 +508,17 @@
 <section id="schrodinger">
 <h2>シュレディンガー方程式</h2>
 <p>平面波から運動量を読み取れた。今度はエネルギーを読み取りたい。質量 m、速度 v の粒子では、pₓ = mv を運動エネルギー mv²/2 に使い、次に pₓ を演算子に置き換える。</p>
-<div class="eq" data-no-i18n>K=\frac{p_x^2}{2m}\quad\Rightarrow\quad \hat K=\frac{\hat p_x^2}{2m}</div>
+<div class="eq" data-no-i18n>p_x=mv\quad\Rightarrow\quad v=\frac{p_x}{m}</div>
+<div class="eq" data-no-i18n>K=\frac m2\left(\frac{p_x}m\right)^2=\frac{p_x^2}{2m}\quad\Rightarrow\quad \hat K=\frac{\hat p_x^2}{2m}</div>
 
 <p>演算子の二乗は、同じ操作を続けて 2 回行うことだ。ここでは x だけの関数を扱うので、微分は d/dx と書ける。</p>
-<div class="eq" data-no-i18n>\begin{aligned}\hat p_x^2\psi&amp;=(-i\hbar)^2\frac{d^2\psi}{dx^2}\\&amp;=-\hbar^2\frac{d^2\psi}{dx^2}\end{aligned}</div>
+<div class="eq" data-no-i18n>\begin{aligned}\hat p_x^2\psi&amp;=\hat p_x(\hat p_x\psi)\\&amp;=-i\hbar\frac{d}{dx}\left(-i\hbar\frac{d\psi}{dx}\right)\\&amp;=(-i\hbar)^2\frac{d^2\psi}{dx^2}=-\hbar^2\frac{d^2\psi}{dx^2}\end{aligned}</div>
 
 
 <p>運動エネルギーに、粒子が位置 x でもつポテンシャルエネルギー U(x) を足す。U(x) は波動関数にその値を掛ける演算子として働く。二つを合わせた全エネルギーの演算子をハミルトニアンと呼ぶ。</p>
 <div class="eq" data-no-i18n>\hat H=\frac{\hat p_x^2}{2m}+U(x)=-\frac{\hbar^2}{2m}\frac{d^2}{dx^2}+U(x)</div>
 <p>全エネルギーが一定の値 E に決まる状態を探す。固有値方程式の Â にハミルトニアン、α に E を入れたものが、時間に依存しないシュレディンガー方程式である。</p>
+<div class="eq" data-no-i18n>\hat H\psi=\frac{1}{2m}\left(-\hbar^2\frac{d^2\psi}{dx^2}\right)+U(x)\psi</div>
 <div class="result" data-formula="schrodinger" data-symbols="H wave energy hb m dd U x"><strong>定常状態の方程式</strong>
 <div class="eq" data-no-i18n>\hat H\psi=E\psi</div>
 <div class="eq" data-no-i18n>-\frac{\hbar^2}{2m}\psi^{\prime\prime}+U(x)\psi=E\psi</div>
@@ -486,12 +527,16 @@
 <h3>物質波の波長から同じ式をたどる</h3>
 <p>ポテンシャルが一定で E が U より大きい区間では、弦の定在波と同じ形で空間の式を確かめられる。波の位相速度を v、角振動数を ω = 2πν とする。時間因子 cos ωt を 2 回微分すると −ω² 倍になる。</p>
 <div class="eq" data-no-i18n>u(x,t)=\psi(x)\cos\omega t,\quad u_{xx}=\frac{u_{tt}}{v^2}</div>
+<div class="eq" data-no-i18n>\begin{aligned}u_{xx}&amp;=\psi^{\prime\prime}\cos\omega t\\u_{tt}&amp;=-\omega^2\psi\cos\omega t\end{aligned}</div>
+<div class="eq" data-no-i18n>\psi^{\prime\prime}\cos\omega t=-\frac{\omega^2}{v^2}\psi\cos\omega t</div>
 <div class="eq" data-no-i18n>\psi^{\prime\prime}=-\frac{\omega^2}{v^2}\psi,\quad \frac{\omega}{v}=\frac{2\pi\nu}{\nu\lambda}=\frac{2\pi}{\lambda}</div>
 <p>これで空間の波形と波長が結びついた。ポテンシャルが一定の区間で、物質波の波長を運動量で表そう。</p>
 <div class="eq" data-no-i18n>\psi^{\prime\prime}=-\left(\frac{2\pi}{\lambda}\right)^2\psi</div>
-<div class="eq" data-no-i18n>\lambda=\frac hp,\quad p^2=2m(E-U)</div>
-<div class="eq" data-no-i18n>\psi^{\prime\prime}=-\frac{2m}{\hbar^2}(E-U)\psi</div>
+<div class="eq" data-no-i18n>E=\frac{p^2}{2m}+U\quad\Rightarrow\quad p^2=2m(E-U)</div>
+<div class="eq" data-no-i18n>\lambda=\frac hp\quad\Rightarrow\quad\frac{2\pi}{\lambda}=\frac{2\pi p}{h}=\frac p\hbar</div>
+<div class="eq" data-no-i18n>\psi^{\prime\prime}=-\frac{p^2}{\hbar^2}\psi=-\frac{2m(E-U)}{\hbar^2}\psi</div>
 <p>両辺に −ℏ²/(2m) を掛け、Uψ を左辺に移すと、先ほどの定常状態の式が得られる。</p>
+<div class="eq" data-no-i18n>\begin{aligned}-\frac{\hbar^2}{2m}\psi^{\prime\prime}&amp;=E\psi-U\psi\\-\frac{\hbar^2}{2m}\psi^{\prime\prime}+U\psi&amp;=E\psi\end{aligned}</div>
 
 <p>三次元では x、y、z 各方向の運動エネルギーを足す。三つの二階微分をまとめた記号がラプラシアンである。</p>
 <div class="result" data-formula="laplace" data-symbols="lap coords deriv"><strong>直交座標でのラプラシアン</strong>
